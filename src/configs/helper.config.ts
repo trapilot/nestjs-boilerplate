@@ -1,11 +1,5 @@
 import { registerAs } from '@nestjs/config'
-import {
-  APP_LANGUAGE_FALLBACK,
-  APP_LANGUAGE_LIST,
-  AppUtil,
-  IConfigHelper,
-  StrUtil,
-} from 'lib/nest-core'
+import { APP_LANGUAGE_FALLBACK, APP_LANGUAGE_LIST, AppUtil, IConfigHelper } from 'lib/nest-core'
 
 export default registerAs(
   'helper',
@@ -26,17 +20,13 @@ export default registerAs(
       fallback: APP_LANGUAGE_FALLBACK,
       availableList: APP_LANGUAGE_LIST,
     },
-    mailer: {
-      dryRun: StrUtil.isTrue(process.env.EMAIL_DRYRUN),
-      defaultTransport: 'smtp',
-      transports: {
+    mail: {
+      transport: process.env.MAIL_TRANSPORT ?? 'file',
+      failover: process.env.MAIL_FAILOVER ?? 'file',
+      noReply: process.env?.MAIL_FROM,
+      availableList: {
         smtp: {
           url: process.env.SMTP_URL,
-          from: process.env?.SMTP_FROM,
-        },
-        ses: {
-          url: process.env.SES_URL,
-          from: process.env.SES_FROM,
         },
       },
     },

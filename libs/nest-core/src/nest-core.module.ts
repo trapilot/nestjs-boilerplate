@@ -6,13 +6,14 @@ import { DynamicModule, Module } from '@nestjs/common'
 import { ConfigFactory, ConfigModule, ConfigService } from '@nestjs/config'
 import { APP_FILTER } from '@nestjs/core'
 import { EventEmitterModule } from '@nestjs/event-emitter'
+import { FileTemplateEngine, MailModule } from '@nestjs/mail'
 import { ScheduleModule } from '@nestjs/schedule'
 import { HeaderResolver, I18nJsonLoader, I18nModule } from 'nestjs-i18n'
 import { QUEUE_CONFIG_KEY, QUEUE_PROCESSOR_CONFIG_KEY } from './constants'
 import { PushDispatcher, SmsDispatcher } from './dispatchers'
 import { EnumAppEnvironment, EnumAppLanguage, EnumFileExtensionTemplate } from './enums'
 import { AppExceptionFilter } from './filters'
-import { LoggerFactory, PushRegistry, SmsRegistry, TransportRegistry } from './helpers'
+import { LoggerFactory, PushRegistry, SmsRegistry } from './helpers'
 import {
   CacheService,
   HelperService,
@@ -22,7 +23,7 @@ import {
   RedisStoreService,
   RunnerService,
 } from './services'
-import { FileUtil } from './utils'
+import { AppUtil, FileUtil } from './utils'
 
 @Module({})
 export class NestCoreModule {
@@ -67,7 +68,6 @@ export class NestCoreModule {
         LoggerFactory,
         SmsRegistry,
         PushRegistry,
-        TransportRegistry,
         SmsDispatcher,
         PushDispatcher,
         {
@@ -118,6 +118,18 @@ export class NestCoreModule {
               'helper.message.viewEngine',
               EnumFileExtensionTemplate.HBS,
             ),
+          }),
+        }),
+        MailModule.forRootAsync({
+          inject: [ConfigService],
+          useFactory: (config: ConfigService) => ({
+            transport: MailerService.resolveTransport(config),
+            templates: new FileTemplateEngine({
+              dir: FileUtil.joinApp(['resources', 'templates']),
+              layout: 'layout',
+              cache: AppUtil.isLive(),
+            }),
+            from: config.get<string>('helper.mail.from'),
           }),
         }),
         CacheModule.registerAsync({

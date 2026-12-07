@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { EnumVerificationChannel, Prisma } from '@runtime/prisma-client'
-import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import { plainToInstance } from 'class-transformer'
 import {
   AuthResponseLoginDto,
@@ -32,8 +31,9 @@ import {
   ScopeContext,
   SmsDispatcher,
 } from 'lib/nest-core'
-import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
 import { PrismaService, PrismaUtil } from 'lib/nest-prisma'
+import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
+import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
 import { CustomerChangePasswordRequestDto } from '../dtos/customer.request.change-password.dto'
 import { CustomerResetPasswordRequestDto } from '../dtos/customer.request.reset-password.dto'
 import { CustomerSignInRequestDto } from '../dtos/customer.request.sign-in.dto'
@@ -418,18 +418,20 @@ export class CustomerAuth implements IAuthValidator<TCustomer> {
     })
 
     const reqLanguage = options?.language || ScopeContext.getReqLang()
+    const emailSubject = this.message.setMessage(options.subject, { customLanguage: reqLanguage })
     const emailContent = FileUtil.readTemplate(options.template.fileName, reqLanguage)
     const emailMessage = this.message.setMessage(emailContent, {
       customLanguage: reqLanguage,
       properties: {
         token: verifyData.code,
-        subject: this.message.setMessage(options.subject, { customLanguage: reqLanguage }),
+        subject: emailSubject,
         ...(options?.template?.messageProperties || {}),
       },
     })
 
     await this.mailer.send({
       to: email,
+      subject: emailSubject,
       html: emailMessage,
     })
 

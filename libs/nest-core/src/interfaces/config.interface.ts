@@ -59,13 +59,13 @@ export interface IConfigHelper {
     fallback: string | EnumAppLanguage
     availableList: EnumAppLanguage[]
   }
-  mailer: {
-    dryRun: boolean
-    defaultTransport: 'smtp' | 'ses' | string
-    transports: {
-      smtp: { url: string; from: string }
-      ses: { url: string; from: string }
-      [key: string]: { url: string; from: string }
+  mail: {
+    transport: 'file' | 'smtp' | 'resend' | string
+    failover: 'file' | 'smtp' | 'resend' | string
+    noReply: string
+    availableList: {
+      smtp?: { url: string }
+      resend?: { apiKey: string }
     }
   }
 }

@@ -62,6 +62,7 @@ export interface IConfigHelper {
   mail: {
     transport: 'file' | 'smtp' | 'resend' | string
     failover: 'file' | 'smtp' | 'resend' | string
+    from: string
     noReply: string
     availableList: {
       smtp?: { url: string }
@@ -128,13 +129,11 @@ export interface IConfigRedis {
 }
 
 export interface IConfigSms {
-  dryRun: boolean
-  drivers: {
-    twilio: {
-      sender: string
-      accountSid: string
-      authToken: string
-    }
+  twilio?: {
+    sender: string
+    accountSid: string
+    authToken: string
+    sandbox: boolean
   }
 }
 

@@ -60,7 +60,11 @@ export class CustomerEmailWelcomeHandler extends WorkerHandlerBase<ICustomerEmai
     )
 
     // Let send errors propagate so the queue retries the job
-    await this.mailer.send({ to: customer.email, subject: properties.subject, html })
+    await this.mailer.send({
+      to: customer.email,
+      subject: properties.subject,
+      html,
+    })
 
     return this.ok()
   }

@@ -1,7 +1,6 @@
 import { Controller, HttpStatus, Inject, Post, Put } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { EnumVerificationChannel, EnumVerificationMethod } from '@runtime/prisma-client'
-import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import {
   AuthJwtPayload,
   AuthJwtToken,
@@ -25,10 +24,16 @@ import {
   RequestUserOTT,
   RequestUserToken,
 } from 'lib/nest-web'
+import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
 import { IResult } from 'ua-parser-js'
 import { CUSTOMER_AUTH_VALIDATOR } from '../constants/customer.constant'
-import { CUSTOMER_DOC_AUTH_OPERATION } from '../constants/customer.doc.constant'
+import {
+  CUSTOMER_AUTH_EOPT_DISABLE,
+  CUSTOMER_AUTH_OPT_DISABLE,
+  CUSTOMER_AUTH_POPT_DISABLE,
+  CUSTOMER_DOC_AUTH_OPERATION,
+} from '../constants/customer.doc.constant'
 import { CustomerResetPasswordRequestDto } from '../dtos/customer.request.reset-password.dto'
 import { CustomerSignInRequestDto } from '../dtos/customer.request.sign-in.dto'
 import { CustomerRequestSignUpDto } from '../dtos/customer.request.sign-up.dto'
@@ -53,7 +58,7 @@ export class CustomerAuthController {
     summary: CUSTOMER_DOC_AUTH_OPERATION,
     docExclude: false,
     docExpansion: false,
-    userOTP: true,
+    userOTP: !CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 10, seconds: 60 },
@@ -67,11 +72,13 @@ export class CustomerAuthController {
     @RequestBody() body: CustomerRequestSignUpDto,
     @RequestUserOTP() otp: string,
   ): Promise<IResponseData> {
-    await this.customerAuth.verifyToken(otp, {
-      channel: EnumVerificationChannel.SMS,
-      method: EnumVerificationMethod.SIGN_UP,
-      phone: body.phone,
-    })
+    if (!CUSTOMER_AUTH_POPT_DISABLE) {
+      await this.customerAuth.verifyToken(otp, {
+        channel: EnumVerificationChannel.SMS,
+        method: EnumVerificationMethod.SIGN_UP,
+        phone: body.phone,
+      })
+    }
 
     const { password, ...data } = body
     const customer = await this.customerService.create(
@@ -243,7 +250,7 @@ export class CustomerAuthController {
     summary: CUSTOMER_DOC_AUTH_OPERATION,
     docExclude: false,
     docExpansion: false,
-    userOTP: true,
+    userOTP: !CUSTOMER_AUTH_OPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
@@ -257,11 +264,13 @@ export class CustomerAuthController {
     @RequestBody() body: CustomerResetPasswordRequestDto,
     @RequestUserOTP() otp: string,
   ): Promise<IResponseData> {
-    await this.customerAuth.verifyToken(otp, {
-      channel: EnumVerificationChannel.SMS,
-      method: EnumVerificationMethod.RESET_PASSWORD,
-      phone: body.phone,
-    })
+    if (!CUSTOMER_AUTH_OPT_DISABLE) {
+      await this.customerAuth.verifyToken(otp, {
+        channel: EnumVerificationChannel.SMS,
+        method: EnumVerificationMethod.RESET_PASSWORD,
+        phone: body.phone,
+      })
+    }
 
     const updated = await this.customerAuth.resetPassword(body)
     this.activityLogService.stagePrepared([
@@ -275,14 +284,14 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/sign-up/request-potp')
+  @Post('/sign-up/potp/request')
   async requestSignUpPopt(@RequestBody() body: CustomerRequestOTPDto): Promise<IResponseData> {
     const code = await this.customerAuth.sendPOPT(body.phone, {
       method: EnumVerificationMethod.SIGN_UP,
@@ -297,15 +306,15 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
-    userOTP: true,
+    userOTP: CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/sign-up/verify-potp')
+  @Post('/sign-up/potp/verify')
   async verifySignUpPopt(
     @RequestBody() body: CustomerRequestOTPDto,
     @RequestUserOTP() otp: string,
@@ -320,14 +329,14 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/sign-up/request-eopt')
+  @Post('/sign-up/eopt/request')
   async requestSignUpEopt(@RequestBody() body: CustomerRequestTokenDto): Promise<IResponseData> {
     const code = await this.customerAuth.sendEOPT(body.email, {
       method: EnumVerificationMethod.SIGN_UP,
@@ -341,15 +350,15 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_EOPT_DISABLE,
     docExpansion: false,
-    userOTT: true,
+    userOTT: CUSTOMER_AUTH_EOPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/sign-up/verify-eopt')
+  @Post('/sign-up/eopt/verify')
   async verifySignUpEopt(
     @RequestBody() body: CustomerRequestTokenDto,
     @RequestUserOTT() token: string,
@@ -364,14 +373,14 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_EOPT_DISABLE,
     docExpansion: false,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/reset-password/request-potp')
+  @Post('/reset-password/potp/request')
   async requestResetPasswordPotp(
     @RequestBody() body: CustomerRequestOTPDto,
   ): Promise<IResponseData> {
@@ -396,15 +405,15 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
-    userOTP: true,
+    userOTP: CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
     },
   })
-  @Post('/reset-password/verify-potp')
+  @Post('/reset-password/potp/verify')
   async verifyResetPasswordPotp(
     @RequestBody() body: CustomerRequestOTPDto,
     @RequestUserOTP() otp: string,

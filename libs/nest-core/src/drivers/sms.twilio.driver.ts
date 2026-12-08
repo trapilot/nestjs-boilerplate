@@ -11,9 +11,9 @@ export class SmsTwilioDriver implements SmsDriver {
   constructor(config: ConfigService) {
     const options = config.get<IConfigSms>('sms')
 
-    this.dryRun = options.dryRun
-    this.sender = options.drivers.twilio.sender
-    this.client = twilio(options.drivers.twilio.accountSid, options.drivers.twilio.authToken)
+    this.dryRun = options.twilio.sandbox
+    this.sender = options.twilio.sender
+    this.client = twilio(options.twilio.accountSid, options.twilio.authToken)
   }
 
   async send(payload: ISmsSendPayload): Promise<ISmsSendResult> {

@@ -23,7 +23,8 @@ export default registerAs(
     mail: {
       transport: process.env.MAIL_TRANSPORT ?? 'file',
       failover: process.env.MAIL_FAILOVER ?? 'file',
-      noReply: process.env?.MAIL_FROM,
+      from: process.env?.MAIL_FROM,
+      noReply: process.env?.MAIL_NO_REPLY,
       availableList: {
         smtp: {
           url: process.env.SMTP_URL,

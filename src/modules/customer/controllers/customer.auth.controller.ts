@@ -29,8 +29,9 @@ import { ActivityLogService } from 'modules/activity-log/services/activity-log.s
 import { IResult } from 'ua-parser-js'
 import { CUSTOMER_AUTH_VALIDATOR } from '../constants/customer.constant'
 import {
+  CUSTOMER_AUTH_APPLE_DISABLE,
   CUSTOMER_AUTH_EOPT_DISABLE,
-  CUSTOMER_AUTH_OPT_DISABLE,
+  CUSTOMER_AUTH_GOOGLE_DISABLE,
   CUSTOMER_AUTH_POPT_DISABLE,
   CUSTOMER_DOC_AUTH_OPERATION,
 } from '../constants/customer.doc.constant'
@@ -140,7 +141,7 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: true,
+    docExclude: CUSTOMER_AUTH_GOOGLE_DISABLE,
     docExpansion: false,
     google: true,
     userAgent: true,
@@ -179,7 +180,7 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: true,
+    docExclude: CUSTOMER_AUTH_APPLE_DISABLE,
     docExpansion: false,
     apple: true,
     userAgent: true,
@@ -248,9 +249,9 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: false,
+    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
-    userOTP: !CUSTOMER_AUTH_OPT_DISABLE,
+    userOTP: !CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
@@ -264,7 +265,7 @@ export class CustomerAuthController {
     @RequestBody() body: CustomerResetPasswordRequestDto,
     @RequestUserOTP() otp: string,
   ): Promise<IResponseData> {
-    if (!CUSTOMER_AUTH_OPT_DISABLE) {
+    if (!CUSTOMER_AUTH_POPT_DISABLE) {
       await this.customerAuth.verifyToken(otp, {
         channel: EnumVerificationChannel.SMS,
         method: EnumVerificationMethod.RESET_PASSWORD,
@@ -308,7 +309,7 @@ export class CustomerAuthController {
     summary: CUSTOMER_DOC_AUTH_OPERATION,
     docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
-    userOTP: CUSTOMER_AUTH_POPT_DISABLE,
+    userOTP: !CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
@@ -329,7 +330,7 @@ export class CustomerAuthController {
 
   @ApiRequestData({
     summary: CUSTOMER_DOC_AUTH_OPERATION,
-    docExclude: CUSTOMER_AUTH_POPT_DISABLE,
+    docExclude: CUSTOMER_AUTH_EOPT_DISABLE,
     docExpansion: false,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
@@ -352,7 +353,7 @@ export class CustomerAuthController {
     summary: CUSTOMER_DOC_AUTH_OPERATION,
     docExclude: CUSTOMER_AUTH_EOPT_DISABLE,
     docExpansion: false,
-    userOTT: CUSTOMER_AUTH_EOPT_DISABLE,
+    userOTT: !CUSTOMER_AUTH_EOPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
@@ -407,7 +408,7 @@ export class CustomerAuthController {
     summary: CUSTOMER_DOC_AUTH_OPERATION,
     docExclude: CUSTOMER_AUTH_POPT_DISABLE,
     docExpansion: false,
-    userOTP: CUSTOMER_AUTH_POPT_DISABLE,
+    userOTT: !CUSTOMER_AUTH_POPT_DISABLE,
     rateLimit: {
       short: { limit: 3, seconds: 1 },
       medium: { limit: 5, seconds: 60 },
@@ -416,9 +417,9 @@ export class CustomerAuthController {
   @Post('/reset-password/potp/verify')
   async verifyResetPasswordPotp(
     @RequestBody() body: CustomerRequestOTPDto,
-    @RequestUserOTP() otp: string,
+    @RequestUserOTT() ott: string,
   ): Promise<IResponseData> {
-    const status = await this.customerAuth.approveToken(otp, {
+    const status = await this.customerAuth.approveToken(ott, {
       channel: EnumVerificationChannel.SMS,
       method: EnumVerificationMethod.SIGN_UP,
       phone: body.phone,

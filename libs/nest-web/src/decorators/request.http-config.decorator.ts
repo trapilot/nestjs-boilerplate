@@ -159,7 +159,17 @@ function HttpRequest(
 ) {
   const decorators: Array<ClassDecorator | MethodDecorator> = []
 
-  decorators.push(ApiOperation(options), UseGuards(RequestSecurityGuard))
+  decorators.push(
+    ApiOperation({
+      deprecated: options?.docExclude === true && AppUtil.isLocal(),
+      ...options,
+    }),
+    UseGuards(RequestSecurityGuard),
+  )
+
+  if (options?.docExclude === true && !AppUtil.isLocal()) {
+    decorators.push(ApiExcludeEndpoint())
+  }
 
   if (options?.body) {
     const bodyType = options.body?.type
@@ -290,10 +300,6 @@ function HttpRequest(
         description: 'Export file type',
       }),
     )
-  }
-
-  if (options?.docExclude === true && !AppUtil.isLocal()) {
-    decorators.push(ApiExcludeEndpoint())
   }
 
   return applyDecorators(

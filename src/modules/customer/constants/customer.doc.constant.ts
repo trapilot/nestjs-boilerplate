@@ -9,7 +9,12 @@ export const CUSTOMER_AUTH_EOPT_DISABLE = StrUtil.isNotTrue(
 export const CUSTOMER_AUTH_POPT_DISABLE = StrUtil.isNotTrue(
   process.env.CUSTOMER_SIGN_UP_POPT_ENABLE,
 )
-export const CUSTOMER_AUTH_OPT_DISABLE = CUSTOMER_AUTH_EOPT_DISABLE && CUSTOMER_AUTH_POPT_DISABLE
+export const CUSTOMER_AUTH_GOOGLE_DISABLE = StrUtil.isNotTrue(
+  process.env.CUSTOMER_SIGN_UP_GOOGLE_ENABLE,
+)
+export const CUSTOMER_AUTH_APPLE_DISABLE = StrUtil.isNotTrue(
+  process.env.CUSTOMER_SIGN_UP_APPLE_ENABLE,
+)
 
 export const CUSTOMER_DOC_ADMIN_QUERY_LIST = [
   {

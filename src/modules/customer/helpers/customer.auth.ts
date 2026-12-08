@@ -171,8 +171,8 @@ export class CustomerAuth implements IAuthValidator<TCustomer> {
       const payload = this.serializeUserData(customer)
       const session = this.authUtil.createSession(payload, options.userSession)
 
-      const expiredAt = this.helperService.dateForward(this.helperService.dateNow(), {
-        seconds: session.tokens.refreshIn,
+      const expiredAt = this.helperService.dateForward(session.loginDate, {
+        seconds: session.tokens.expiresIn,
       })
 
       const events = [

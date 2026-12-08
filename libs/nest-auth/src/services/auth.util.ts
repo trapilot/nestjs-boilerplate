@@ -221,9 +221,9 @@ export class AuthUtil {
   }
 
   passwordCheckExpired(passwordExpired: Date): boolean {
-    const nowDate = this.helperService.dateNow()
-    const passwordExpiredConvert = this.helperService.dateCreate(passwordExpired)
-    return nowDate > passwordExpiredConvert
+    return this.helperService.dateIsAfter(this.helperService.dateNow(), {
+      baseDate: this.helperService.dateCreate(passwordExpired),
+    })
   }
 
   passwordRandom(length: number = 15, options?: IStringRandomOptions): string {

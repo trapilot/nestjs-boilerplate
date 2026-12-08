@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
 import { Prisma } from '@runtime/prisma-client'
-import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import { plainToInstance } from 'class-transformer'
 import {
   AuthResponseLoginDto,
@@ -24,8 +23,9 @@ import {
   IAuthValidatorOptions,
 } from 'lib/nest-auth'
 import { FileUtil, HelperService, IRequestApp } from 'lib/nest-core'
-import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
 import { PrismaService, PrismaUtil } from 'lib/nest-prisma'
+import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
+import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
 import { UserRequestChangePasswordDto } from '../dtos/user.request.change-password.dto'
 import { UserRequestSignInDto } from '../dtos/user.request.sign-in.dto'
 import { UserRequestSignUpDto } from '../dtos/user.request.sign-up.dto'
@@ -190,8 +190,8 @@ export class UserAuth implements IAuthValidator<TUser> {
       const payload = this.serializeUserData(user)
       const session = this.authUtil.createSession(payload, options.userSession)
 
-      const expiredAt = this.helperService.dateForward(this.helperService.dateNow(), {
-        seconds: session.tokens.refreshIn,
+      const expiredAt = this.helperService.dateForward(session.loginDate, {
+        seconds: session.tokens.expiresIn,
       })
 
       const events = [

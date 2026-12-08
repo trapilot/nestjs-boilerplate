@@ -79,6 +79,13 @@ export type EnumApiKeyType =
   | 'CLIENT'
   | 'DEFAULT'
 
+export type EnumAppContentType =
+  | 'TERM_AND_CONDITION'
+  | 'ABOUT_US'
+  | 'PRIVACY'
+  | 'REASON'
+  | 'FAQ'
+
 export type EnumAppLanguage =
   | 'en'
   | 'vi'
@@ -91,15 +98,23 @@ export type EnumAuthAbilityAction =
   | 'export'
   | 'import'
 
+export type EnumAuthAbilityContext =
+  | 'DASHBOARD'
+  | 'SETTING_MANAGEMENT'
+  | 'USER_MANAGEMENT'
+  | 'CUSTOMER_MANAGEMENT'
+  | 'LOCATION_MANAGEMENT'
+  | 'MARKETING_MANAGEMENT'
+
 export type EnumAuthAbilitySubject =
   | 'DASHBOARD'
   | 'SETTING'
   | 'API_KEY'
   | 'APP_VERSION'
+  | 'APP_CONTENT'
   | 'ROLE'
   | 'POLICY'
   | 'USER'
-  | 'CONTENT'
   | 'COUNTRY'
   | 'DISTRICT'
   | 'PUSH'
@@ -158,9 +173,11 @@ export const ENUMS: Record<string, string[]> = {
   EnumActivityLogAction: ['customerSignedUp', 'customerLoginCredential', 'customerLoginGoogle', 'customerLoginApple', 'customerLoginFailed', 'customerRefreshToken', 'customerForgotPassword', 'customerResetPassword', 'customerUpdateProfile', 'customerUpdatePhotoProfile', 'customerDeleteSelf', 'customerCreatedByAdmin', 'customerUpdatedByAdmin', 'customerBlocked', 'customerUpdateStatus', 'customerUpdatePhotoProfileByAdmin', 'userSignedUp', 'userLoginCredential', 'userLoginGoogle', 'userLoginApple', 'userLoginFailed', 'userRefreshToken', 'userUpdateProfile', 'userUpdatePhotoProfile', 'userChangePassword', 'userChangeConfirmPassword', 'userCreatedByAdmin', 'userUpdatedByAdmin', 'userUpdatePhotoProfileByAdmin', 'adminUserCreate', 'adminUserUpdate', 'adminUserUpdatePhotoProfile', 'adminCustomerCreate', 'adminCustomerUpdate', 'adminCustomerUpdateStatus', 'adminCustomerUpdatePhotoProfile', 'adminRoleCreate', 'adminRoleUpdate', 'adminRoleUpdateStatus', 'adminRoleDelete', 'adminPolicyCreate', 'adminPolicyUpdate', 'adminApiKeyCreate', 'adminApiKeyUpdate', 'adminApiKeyReset', 'adminApiKeyRenew', 'adminApiKeyUpdateStatus', 'adminApiKeyDelete', 'adminAppVersionCreate', 'adminAppVersionUpdate', 'adminAppVersionUpdateStatus', 'adminAppVersionDelete', 'adminContentCreate', 'adminContentUpdate', 'adminContentUpdateStatus', 'adminContentDelete', 'adminCountryCreate', 'adminCountryUpdate', 'adminCountryDelete', 'adminDistrictCreate', 'adminDistrictUpdate', 'adminDistrictDelete', 'adminNotificationCreate', 'adminNotificationUpdate', 'adminNotificationUpdateStatus', 'adminNotificationDelete', 'adminSettingCreate', 'adminSettingUpdate'],
   EnumActivityLogOwnerType: ['USER', 'CUSTOMER'],
   EnumApiKeyType: ['SYSTEM', 'CLIENT', 'DEFAULT'],
+  EnumAppContentType: ['TERM_AND_CONDITION', 'ABOUT_US', 'PRIVACY', 'REASON', 'FAQ'],
   EnumAppLanguage: ['en', 'vi'],
   EnumAuthAbilityAction: ['read', 'create', 'update', 'delete', 'export', 'import'],
-  EnumAuthAbilitySubject: ['DASHBOARD', 'SETTING', 'API_KEY', 'APP_VERSION', 'ROLE', 'POLICY', 'USER', 'CONTENT', 'COUNTRY', 'DISTRICT', 'PUSH', 'PUSH_GROUP', 'NOTIFICATION', 'CUSTOMER', 'CUSTOMER_PUSH', 'CUSTOMER_NOTIFICATION', 'ACTIVITY_LOG'],
+  EnumAuthAbilityContext: ['DASHBOARD', 'SETTING_MANAGEMENT', 'USER_MANAGEMENT', 'CUSTOMER_MANAGEMENT', 'LOCATION_MANAGEMENT', 'MARKETING_MANAGEMENT'],
+  EnumAuthAbilitySubject: ['DASHBOARD', 'SETTING', 'API_KEY', 'APP_VERSION', 'APP_CONTENT', 'ROLE', 'POLICY', 'USER', 'COUNTRY', 'DISTRICT', 'PUSH', 'PUSH_GROUP', 'NOTIFICATION', 'CUSTOMER', 'CUSTOMER_PUSH', 'CUSTOMER_NOTIFICATION', 'ACTIVITY_LOG'],
   EnumContentType: ['ABOUT_US', 'PRIVACY', 'TERM_AND_CONDITION'],
   EnumNotificationChannel: ['SMS', 'EMAIL', 'WHATSAPP'],
   EnumNotificationMethod: ['TEXT', 'REFERENCE'],

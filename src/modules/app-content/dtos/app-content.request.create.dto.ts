@@ -2,9 +2,9 @@ import { ApiProperty } from '@nestjs/swagger'
 import { IsEnum, IsNotEmpty, IsObject, IsOptional } from 'class-validator'
 import { ToObject, ToString } from 'lib/nest-core'
 import { RequestSentenceDto } from 'lib/nest-web'
-import { EnumContentType } from '../enums/content.enum'
+import { EnumAppContentType } from '../enums/app-content.enum'
 
-export class ContentRequestCreateDto {
+export class AppContentRequestCreateDto {
   @IsNotEmpty()
   @IsObject()
   @ToObject({ type: RequestSentenceDto })
@@ -18,10 +18,10 @@ export class ContentRequestCreateDto {
   content: object
 
   @IsNotEmpty()
-  @IsEnum(EnumContentType)
+  @IsEnum(EnumAppContentType)
   @ToString()
-  @ApiProperty({ required: true, enum: EnumContentType, enumName: 'EnumContentType' })
-  type: EnumContentType
+  @ApiProperty({ required: true, enum: EnumAppContentType, enumName: 'EnumAppContentType' })
+  type: EnumAppContentType
 
   @IsOptional()
   @ApiProperty({ required: false, type: 'string', format: 'binary' })

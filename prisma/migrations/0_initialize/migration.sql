@@ -1,6 +1,3 @@
--- CreateSchema
-CREATE SCHEMA IF NOT EXISTS "public";
-
 -- CreateEnum
 CREATE TYPE "EnumJobStatus" AS ENUM ('PENDING', 'RUNNING', 'WAITING', 'SUCCESS', 'FAILED');
 
@@ -164,6 +161,24 @@ CREATE TABLE "app_versions" (
     "updatedAt" TIMESTAMP(3),
 
     CONSTRAINT "app_versions_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "app_contents" (
+    "id" SERIAL NOT NULL,
+    "type" TEXT NOT NULL,
+    "title" JSONB,
+    "content" JSONB,
+    "thumbnail" TEXT,
+    "sorting" INTEGER DEFAULT 0,
+    "isVisible" BOOLEAN DEFAULT true,
+    "isActive" BOOLEAN DEFAULT true,
+    "createdAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3),
+    "createdBy" INTEGER,
+    "updatedBy" INTEGER,
+
+    CONSTRAINT "app_contents_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -552,24 +567,6 @@ CREATE TABLE "customer_pushes" (
 );
 
 -- CreateTable
-CREATE TABLE "contents" (
-    "id" SERIAL NOT NULL,
-    "type" TEXT NOT NULL,
-    "title" JSONB,
-    "content" JSONB,
-    "thumbnail" TEXT,
-    "sorting" INTEGER DEFAULT 0,
-    "isVisible" BOOLEAN DEFAULT true,
-    "isActive" BOOLEAN DEFAULT true,
-    "createdAt" TIMESTAMP(3) DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3),
-    "createdBy" INTEGER,
-    "updatedBy" INTEGER,
-
-    CONSTRAINT "contents_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
 CREATE TABLE "activity_logs" (
     "id" SERIAL NOT NULL,
     "userId" INTEGER,
@@ -734,6 +731,12 @@ CREATE INDEX "activity_logs_createdBy_createdAt_idx" ON "activity_logs"("created
 CREATE INDEX "activity_logs_correlationId_idx" ON "activity_logs"("correlationId");
 
 -- AddForeignKey
+ALTER TABLE "app_contents" ADD CONSTRAINT "app_contents_createdBy_fkey" FOREIGN KEY ("createdBy") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "app_contents" ADD CONSTRAINT "app_contents_updatedBy_fkey" FOREIGN KEY ("updatedBy") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "districts" ADD CONSTRAINT "districts_countryId_fkey" FOREIGN KEY ("countryId") REFERENCES "countries"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -833,12 +836,6 @@ ALTER TABLE "customer_pushes" ADD CONSTRAINT "customer_pushes_customerId_fkey" F
 ALTER TABLE "customer_pushes" ADD CONSTRAINT "customer_pushes_pushId_fkey" FOREIGN KEY ("pushId") REFERENCES "pushes"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "contents" ADD CONSTRAINT "contents_createdBy_fkey" FOREIGN KEY ("createdBy") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "contents" ADD CONSTRAINT "contents_updatedBy_fkey" FOREIGN KEY ("updatedBy") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE "activity_logs" ADD CONSTRAINT "activity_logs_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -846,9 +843,3 @@ ALTER TABLE "activity_logs" ADD CONSTRAINT "activity_logs_customerId_fkey" FOREI
 
 -- AddForeignKey
 ALTER TABLE "activity_logs" ADD CONSTRAINT "activity_logs_createdBy_fkey" FOREIGN KEY ("createdBy") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
-
--- Hand-written (Prisma cannot express CHECK constraints): an activity log row belongs to
--- exactly one owner, an admin staff User (userId) or a Customer (customerId)
-ALTER TABLE "activity_logs"
-  ADD CONSTRAINT "activity_logs_owner_check" CHECK (num_nonnulls("userId", "customerId") = 1);

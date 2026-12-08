@@ -241,7 +241,7 @@ export class <%= singular(classify(name)) %>Auth implements IAuthValidator<T<%= 
       userId: refreshPayload.user.id.toString(),
       userToken: refreshPayload.loginToken,
     })
-    if (cacheSession.jti !== refreshPayload.jti) {
+    if (!cacheSession || cacheSession.jti !== refreshPayload.jti) {
       throw new UnauthorizedException({
         statusCode: HttpStatus.UNAUTHORIZED,
         message: 'auth.error.refreshTokenInvalid',

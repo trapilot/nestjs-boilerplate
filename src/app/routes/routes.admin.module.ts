@@ -10,8 +10,8 @@ import { CustomerAdminController } from 'modules/customer/controllers/customer.a
 import { CustomerModule } from 'modules/customer/customer.module'
 import { NotificationAdminController } from 'modules/notification/controllers/notification.admin.controller'
 import { NotificationModule } from 'modules/notification/notification.module'
-import { ContentAdminController } from 'modules/content/controllers/content.admin.controller'
-import { ContentModule } from 'modules/content/content.module'
+import { AppContentAdminController } from 'modules/app-content/controllers/app-content.admin.controller'
+import { AppContentModule } from 'modules/app-content/app-content.module'
 import { PolicyAdminController } from 'modules/policy/controllers/policy.admin.controller'
 import { PolicyModule } from 'modules/policy/policy.module'
 import { RoleAdminController } from 'modules/role/controllers/role.admin.controller'
@@ -29,12 +29,12 @@ import { UserModule } from 'modules/user/user.module'
     ActivityLogAdminController,
     ApiKeyAdminController,
     AppVersionAdminController,
+    AppContentAdminController,
     UserAdminController,
     DashboardAdminController,
     RoleAdminController,
     PolicyAdminController,
     CustomerAdminController,
-    ContentAdminController,
     NotificationAdminController,
   ],
   imports: [
@@ -42,11 +42,11 @@ import { UserModule } from 'modules/user/user.module'
     UserModule,
     ApiKeyModule,
     AppVersionModule,
+    AppContentModule,
     DashboardModule,
     RoleModule,
     PolicyModule,
     CustomerModule,
-    ContentModule,
     NotificationModule,
   ],
 })

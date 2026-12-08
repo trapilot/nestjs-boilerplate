@@ -42,11 +42,11 @@ export const RESOURCES: ResourceMeta[] = [
             },
             {
               name: 'name',
-              type: 'object',
+              type: 'string',
             },
             {
               name: 'email',
-              type: 'object',
+              type: 'string',
             },
           ],
         },
@@ -61,7 +61,7 @@ export const RESOURCES: ResourceMeta[] = [
         },
         {
           name: 'ipAddress',
-          type: 'object',
+          type: 'string',
         },
         {
           name: 'userAgent',
@@ -69,7 +69,7 @@ export const RESOURCES: ResourceMeta[] = [
         },
         {
           name: 'correlationId',
-          type: 'object',
+          type: 'string',
         },
         {
           name: 'createdAt',
@@ -78,7 +78,7 @@ export const RESOURCES: ResourceMeta[] = [
         },
         {
           name: 'createdBy',
-          type: 'object',
+          type: 'string',
         },
       ],
       filters: [
@@ -427,6 +427,171 @@ export const RESOURCES: ResourceMeta[] = [
     },
   },
   {
+    key: 'app-content',
+    subject: 'APP_CONTENT',
+    basePath: '/app-contents',
+    actions: [
+      {
+        method: 'PUT',
+        path: '/app-contents/{id}/active',
+        subject: 'APP_CONTENT',
+        action: 'update',
+        name: 'active',
+      },
+      {
+        method: 'PUT',
+        path: '/app-contents/{id}/inactive',
+        subject: 'APP_CONTENT',
+        action: 'update',
+        name: 'inactive',
+      },
+    ],
+    children: [],
+    list: {
+      method: 'GET',
+      path: '/app-contents',
+      subject: 'APP_CONTENT',
+      action: 'read',
+      columns: [
+        {
+          name: 'id',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'createdBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'updatedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'deletedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'assignedBy',
+          type: 'string',
+          required: true,
+        },
+      ],
+      filters: [
+        {
+          name: 'type',
+          type: 'enum',
+          enumName: 'EnumContentType',
+        },
+      ],
+      paged: true,
+      sortable: false,
+      searchable: false,
+      exportable: false,
+    },
+    get: {
+      method: 'GET',
+      path: '/app-contents/{id}',
+      subject: 'APP_CONTENT',
+      action: 'read',
+      fields: [
+        {
+          name: 'id',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'createdBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'updatedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'deletedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'assignedBy',
+          type: 'string',
+          required: true,
+        },
+      ],
+    },
+    create: {
+      method: 'POST',
+      path: '/app-contents',
+      subject: 'APP_CONTENT',
+      action: 'create',
+      contentType: 'json',
+      body: [
+        {
+          name: 'title',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'line',
+        },
+        {
+          name: 'content',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'html',
+        },
+        {
+          name: 'type',
+          type: 'enum',
+          required: true,
+          enumName: 'EnumAppContentType',
+        },
+        {
+          name: 'thumbnail',
+          type: 'file',
+        },
+      ],
+    },
+    update: {
+      method: 'PUT',
+      path: '/app-contents/{id}',
+      subject: 'APP_CONTENT',
+      action: 'update',
+      contentType: 'json',
+      body: [
+        {
+          name: 'title',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'line',
+        },
+        {
+          name: 'content',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'html',
+        },
+        {
+          name: 'thumbnail',
+          type: 'file',
+        },
+      ],
+    },
+    delete: {
+      method: 'DELETE',
+      path: '/app-contents/{id}',
+      subject: 'APP_CONTENT',
+      action: 'delete',
+    },
+  },
+  {
     key: 'app-version',
     subject: 'APP_VERSION',
     basePath: '/app-versions',
@@ -667,131 +832,9 @@ export const RESOURCES: ResourceMeta[] = [
       subject: 'APP_VERSION',
       action: 'delete',
     },
-  },
-  {
-    key: 'content',
-    subject: 'CONTENT',
-    basePath: '/contents',
-    actions: [
-      {
-        method: 'PUT',
-        path: '/contents/{id}/active',
-        subject: 'CONTENT',
-        action: 'update',
-        name: 'active',
-      },
-      {
-        method: 'PUT',
-        path: '/contents/{id}/inactive',
-        subject: 'CONTENT',
-        action: 'update',
-        name: 'inactive',
-      },
-    ],
-    children: [],
-    list: {
-      method: 'GET',
-      path: '/contents',
-      subject: 'CONTENT',
-      action: 'read',
-      columns: [
-        {
-          name: 'id',
-          type: 'number',
-          required: true,
-        },
-        {
-          name: 'createdBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'updatedBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'deletedBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'assignedBy',
-          type: 'string',
-          required: true,
-        },
-      ],
-      filters: [
-        {
-          name: 'type',
-          type: 'enum',
-          enumName: 'EnumContentType',
-        },
-      ],
-      paged: true,
-      sortable: false,
-      searchable: false,
-      exportable: false,
-    },
-    get: {
-      method: 'GET',
-      path: '/contents/{id}',
-      subject: 'CONTENT',
-      action: 'read',
-      fields: [
-        {
-          name: 'id',
-          type: 'number',
-          required: true,
-        },
-        {
-          name: 'createdBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'updatedBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'deletedBy',
-          type: 'string',
-          required: true,
-        },
-        {
-          name: 'assignedBy',
-          type: 'string',
-          required: true,
-        },
-      ],
-    },
-    update: {
-      method: 'PUT',
-      path: '/contents/{id}',
-      subject: 'CONTENT',
-      action: 'update',
-      contentType: 'json',
-      body: [
-        {
-          name: 'title',
-          type: 'locale',
-          required: true,
-          languages: ['en', 'vi'],
-          localeFormat: 'line',
-        },
-        {
-          name: 'content',
-          type: 'locale',
-          required: true,
-          languages: ['en', 'vi'],
-          localeFormat: 'html',
-        },
-        {
-          name: 'thumbnail',
-          type: 'file',
-        },
-      ],
+    lookup: {
+      path: '/app-versions/map-shorted',
+      filters: [],
     },
   },
   {
@@ -866,11 +909,11 @@ export const RESOURCES: ResourceMeta[] = [
               },
               {
                 name: 'name',
-                type: 'object',
+                type: 'string',
               },
               {
                 name: 'email',
-                type: 'object',
+                type: 'string',
               },
             ],
           },
@@ -885,7 +928,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'ipAddress',
-            type: 'object',
+            type: 'string',
           },
           {
             name: 'userAgent',
@@ -893,7 +936,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'correlationId',
-            type: 'object',
+            type: 'string',
           },
           {
             name: 'createdAt',
@@ -902,7 +945,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'createdBy',
-            type: 'object',
+            type: 'string',
           },
         ],
         filters: [
@@ -1326,6 +1369,7 @@ export const RESOURCES: ResourceMeta[] = [
               name: 'notificationId',
               type: 'number',
               required: true,
+              lookup: '/notifications/map-shorted',
             },
             {
               name: 'type',
@@ -1497,6 +1541,7 @@ export const RESOURCES: ResourceMeta[] = [
               name: 'notificationId',
               type: 'number',
               required: true,
+              lookup: '/notifications/map-shorted',
             },
             {
               name: 'type',
@@ -1768,6 +1813,10 @@ export const RESOURCES: ResourceMeta[] = [
       subject: 'NOTIFICATION',
       action: 'delete',
     },
+    lookup: {
+      path: '/notifications/map-shorted',
+      filters: [],
+    },
   },
   {
     key: 'policy',
@@ -1821,6 +1870,147 @@ export const RESOURCES: ResourceMeta[] = [
       sortable: false,
       searchable: false,
       exportable: false,
+    },
+    get: {
+      method: 'GET',
+      path: '/policies/{id}',
+      subject: 'POLICY',
+      action: 'read',
+      fields: [
+        {
+          name: 'id',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'createdBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'updatedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'deletedBy',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'assignedBy',
+          type: 'string',
+          required: true,
+        },
+      ],
+    },
+    create: {
+      method: 'POST',
+      path: '/policies',
+      subject: 'POLICY',
+      action: 'create',
+      contentType: 'json',
+      body: [
+        {
+          name: 'context',
+          type: 'enum',
+          enumName: 'EnumAuthAbilityContext',
+        },
+        {
+          name: 'subject',
+          type: 'enum',
+          required: true,
+          enumName: 'EnumAuthAbilitySubject',
+        },
+        {
+          name: 'actions',
+          type: 'array',
+          required: true,
+          itemType: 'enum',
+          itemEnumName: 'EnumAuthAbilityAction',
+        },
+        {
+          name: 'path',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'title',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'line',
+        },
+        {
+          name: 'sorting',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'isVisible',
+          type: 'boolean',
+          required: true,
+        },
+        {
+          name: 'isActive',
+          type: 'boolean',
+          required: true,
+        },
+      ],
+    },
+    update: {
+      method: 'PUT',
+      path: '/policies/{id}',
+      subject: 'POLICY',
+      action: 'update',
+      contentType: 'json',
+      body: [
+        {
+          name: 'context',
+          type: 'enum',
+          enumName: 'EnumAuthAbilityContext',
+        },
+        {
+          name: 'subject',
+          type: 'enum',
+          required: true,
+          enumName: 'EnumAuthAbilitySubject',
+        },
+        {
+          name: 'actions',
+          type: 'array',
+          required: true,
+          itemType: 'enum',
+          itemEnumName: 'EnumAuthAbilityAction',
+        },
+        {
+          name: 'path',
+          type: 'string',
+          required: true,
+        },
+        {
+          name: 'title',
+          type: 'locale',
+          required: true,
+          languages: ['en', 'vi'],
+          localeFormat: 'line',
+        },
+        {
+          name: 'sorting',
+          type: 'number',
+          required: true,
+        },
+        {
+          name: 'isVisible',
+          type: 'boolean',
+          required: true,
+        },
+        {
+          name: 'isActive',
+          type: 'boolean',
+          required: true,
+        },
+      ],
     },
   },
   {
@@ -1951,7 +2141,7 @@ export const RESOURCES: ResourceMeta[] = [
         },
         {
           name: 'description',
-          type: 'object',
+          type: 'string',
         },
         {
           name: 'isActive',
@@ -1973,10 +2163,10 @@ export const RESOURCES: ResourceMeta[] = [
                 'SETTING',
                 'API_KEY',
                 'APP_VERSION',
+                'APP_CONTENT',
                 'ROLE',
                 'POLICY',
                 'USER',
-                'CONTENT',
                 'COUNTRY',
                 'DISTRICT',
                 'PUSH',
@@ -2019,7 +2209,7 @@ export const RESOURCES: ResourceMeta[] = [
         },
         {
           name: 'description',
-          type: 'object',
+          type: 'string',
         },
         {
           name: 'isActive',
@@ -2041,10 +2231,10 @@ export const RESOURCES: ResourceMeta[] = [
                 'SETTING',
                 'API_KEY',
                 'APP_VERSION',
+                'APP_CONTENT',
                 'ROLE',
                 'POLICY',
                 'USER',
-                'CONTENT',
                 'COUNTRY',
                 'DISTRICT',
                 'PUSH',
@@ -2342,11 +2532,11 @@ export const RESOURCES: ResourceMeta[] = [
               },
               {
                 name: 'name',
-                type: 'object',
+                type: 'string',
               },
               {
                 name: 'email',
-                type: 'object',
+                type: 'string',
               },
             ],
           },
@@ -2361,7 +2551,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'ipAddress',
-            type: 'object',
+            type: 'string',
           },
           {
             name: 'userAgent',
@@ -2369,7 +2559,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'correlationId',
-            type: 'object',
+            type: 'string',
           },
           {
             name: 'createdAt',
@@ -2378,7 +2568,7 @@ export const RESOURCES: ResourceMeta[] = [
           },
           {
             name: 'createdBy',
-            type: 'object',
+            type: 'string',
           },
         ],
         filters: [

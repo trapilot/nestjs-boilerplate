@@ -3,9 +3,9 @@ import { CommandFactory } from 'nest-commander'
 
 async function bootstrap(): Promise<void> {
   const app = await CommandFactory.createWithoutRunning(CliModule, {
-    logger: ['verbose', 'debug', 'log', 'warn', 'error', 'fatal'],
-    // abortOnError: true,
-    // bufferLogs: false,
+    logger: ['verbose', 'debug', 'warn', 'error', 'fatal'],
+    abortOnError: true,
+    bufferLogs: false,
   })
 
   await CommandFactory.runApplication(app)

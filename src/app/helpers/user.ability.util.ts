@@ -62,9 +62,9 @@ export class UserAbilityUtil {
         },
         subjects: [
           EnumAuthAbilitySubject.ROLE,
-          EnumAuthAbilitySubject.CONTENT,
           EnumAuthAbilitySubject.API_KEY,
           EnumAuthAbilitySubject.APP_VERSION,
+          EnumAuthAbilitySubject.APP_CONTENT,
         ],
       },
     }
@@ -88,6 +88,10 @@ export class UserAbilityUtil {
         [EnumAppLanguage.EN]: 'App Versions',
         [EnumAppLanguage.VI]: 'Phiên bản',
       },
+      [EnumAuthAbilitySubject.APP_CONTENT]: {
+        [EnumAppLanguage.EN]: 'Information & Policies',
+        [EnumAppLanguage.VI]: 'Thông tin & Chính sách',
+      },
       [EnumAuthAbilitySubject.USER]: {
         [EnumAppLanguage.EN]: 'Users',
         [EnumAppLanguage.VI]: 'Người dùng',
@@ -99,10 +103,6 @@ export class UserAbilityUtil {
       [EnumAuthAbilitySubject.POLICY]: {
         [EnumAppLanguage.EN]: 'Policies',
         [EnumAppLanguage.VI]: 'Quyền hạn',
-      },
-      [EnumAuthAbilitySubject.CONTENT]: {
-        [EnumAppLanguage.EN]: 'Information & Policies',
-        [EnumAppLanguage.VI]: 'Thông tin & Chính sách',
       },
       [EnumAuthAbilitySubject.COUNTRY]: {
         [EnumAppLanguage.EN]: 'Countries',
@@ -168,9 +168,12 @@ export class UserAbilityUtil {
   private static getCustomActionPolicies(): Record<string, EnumAuthAbilityAction[]> {
     return {
       [EnumAuthAbilitySubject.DASHBOARD]: [EnumAuthAbilityAction.READ],
-      [EnumAuthAbilitySubject.CONTENT]: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.UPDATE],
       [EnumAuthAbilitySubject.API_KEY]: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.UPDATE],
       [EnumAuthAbilitySubject.APP_VERSION]: [
+        EnumAuthAbilityAction.READ,
+        EnumAuthAbilityAction.UPDATE,
+      ],
+      [EnumAuthAbilitySubject.APP_CONTENT]: [
         EnumAuthAbilityAction.READ,
         EnumAuthAbilityAction.UPDATE,
       ],

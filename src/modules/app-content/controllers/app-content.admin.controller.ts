@@ -1,7 +1,6 @@
 import { Controller, Delete, Get, Post, Put } from '@nestjs/common'
 import { ApiTags } from '@nestjs/swagger'
 import { Prisma } from '@runtime/prisma-client'
-import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import { EnumAuthAbilityAction, EnumAuthAbilitySubject } from 'app/enums/user.enum'
 import { AuthJwtPayload, EnumAuthScopeType } from 'lib/nest-auth'
 import { EnumFileExtensionDocument } from 'lib/nest-core'
@@ -18,25 +17,26 @@ import {
   RequestQueryFilterEqual,
   RequestQueryList,
 } from 'lib/nest-web'
-import {
-  CONTENT_DOC_ADMIN_QUERY_LIST,
-  CONTENT_DOC_OPERATION,
-} from '../constants/content.doc.constant'
+import { EnumActivityLogAction } from 'modules/activity-log/enums/activity-log.enum'
 import { IActivityLogStagedEvent } from 'modules/activity-log/interfaces/activity-log.interface'
 import { ActivityLogService } from 'modules/activity-log/services/activity-log.service'
-import { ContentRequestCreateDto } from '../dtos/content.request.create.dto'
-import { ContentRequestUpdateDto } from '../dtos/content.request.update.dto'
 import {
-  ContentResponseDetailDto,
-  ContentResponseListDto,
-} from '../dtos/content.response.detail.dto'
-import { ContentService } from '../services/content.service'
+  APP_CONTENT_DOC_ADMIN_QUERY_LIST,
+  APP_CONTENT_DOC_OPERATION,
+} from '../constants/app-content.doc.constant'
+import { AppContentRequestCreateDto } from '../dtos/app-content.request.create.dto'
+import { AppContentRequestUpdateDto } from '../dtos/app-content.request.update.dto'
+import {
+  AppContentResponseDetailDto,
+  AppContentResponseListDto,
+} from '../dtos/app-content.response.detail.dto'
+import { AppContentService } from '../services/app-content.service'
 
-@ApiTags(CONTENT_DOC_OPERATION)
-@Controller({ path: '/contents' })
-export class ContentAdminController {
+@ApiTags(APP_CONTENT_DOC_OPERATION)
+@Controller({ path: '/app-contents' })
+export class AppContentAdminController {
   constructor(
-    protected readonly contentService: ContentService,
+    protected readonly appContentService: AppContentService,
     private readonly activityLogService: ActivityLogService,
   ) {}
 
@@ -53,8 +53,8 @@ export class ContentAdminController {
   }
 
   @ApiRequestPaging({
-    summary: CONTENT_DOC_OPERATION,
-    queries: CONTENT_DOC_ADMIN_QUERY_LIST,
+    summary: APP_CONTENT_DOC_OPERATION,
+    queries: APP_CONTENT_DOC_ADMIN_QUERY_LIST,
     sortable: false,
     searchable: false,
     exportable: false,
@@ -67,14 +67,14 @@ export class ContentAdminController {
         require: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseListDto,
+      dto: AppContentResponseListDto,
     },
   })
   @Get('/')
@@ -88,7 +88,7 @@ export class ContentAdminController {
     @RequestBookType() bookType: EnumFileExtensionDocument,
     @RequestQueryFilterEqual('type') _type: RequestFilterDto,
   ): Promise<IResponsePaging> {
-    const kwargs: Prisma.ContentFindManyArgs = {
+    const kwargs: Prisma.AppContentFindManyArgs = {
       ..._kwargs,
       where: {
         ..._search,
@@ -101,13 +101,13 @@ export class ContentAdminController {
       },
     }
 
-    return await this.contentService.getPage(kwargs, {
+    return await this.appContentService.getPage(kwargs, {
       document: bookType,
     })
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     docExclude: false,
     docExpansion: false,
     jwtAccessToken: {
@@ -117,19 +117,19 @@ export class ContentAdminController {
         require: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseDetailDto,
+      dto: AppContentResponseDetailDto,
     },
   })
   @Get('/:id')
   async get(@RequestParam('id') id: number): Promise<IResponseData> {
-    const content = await this.contentService.findOrFail(id, {
+    const content = await this.appContentService.findOrFail(id, {
       include: {
         createdByUser: true,
         updatedByUser: true,
@@ -139,7 +139,7 @@ export class ContentAdminController {
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     deprecated: true,
     docExclude: true,
     docExpansion: false,
@@ -151,22 +151,22 @@ export class ContentAdminController {
         active: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.CREATE],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseDetailDto,
+      dto: AppContentResponseDetailDto,
     },
   })
   @Post('/')
   async create(
-    @RequestBody() body: ContentRequestCreateDto,
+    @RequestBody() body: AppContentRequestCreateDto,
     @AuthJwtPayload('user.id') createdBy: number,
   ): Promise<IResponseData> {
-    const created = await this.contentService.create({
+    const created = await this.appContentService.create({
       ...body,
       createdBy,
     })
@@ -178,7 +178,7 @@ export class ContentAdminController {
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     docExclude: false,
     docExpansion: false,
     jwtAccessToken: {
@@ -189,23 +189,23 @@ export class ContentAdminController {
         active: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.UPDATE],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseDetailDto,
+      dto: AppContentResponseDetailDto,
     },
   })
   @Put('/:id')
   async update(
-    @RequestBody() body: ContentRequestUpdateDto,
+    @RequestBody() body: AppContentRequestUpdateDto,
     @RequestParam('id') id: number,
     @AuthJwtPayload('user.id') updatedBy: number,
   ): Promise<IResponseData> {
-    const updated = await this.contentService.update(id, {
+    const updated = await this.appContentService.update(id, {
       ...body,
       updatedBy,
     })
@@ -217,7 +217,7 @@ export class ContentAdminController {
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     deprecated: true,
     docExclude: true,
     docExpansion: false,
@@ -229,7 +229,7 @@ export class ContentAdminController {
         active: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.DELETE],
           },
         ],
@@ -238,15 +238,15 @@ export class ContentAdminController {
   })
   @Delete('/:id')
   async delete(@RequestParam('id') id: number): Promise<IResponseData> {
-    const content = await this.contentService.findOrFail(id)
+    const content = await this.appContentService.findOrFail(id)
     const events = [this.prepareActivityLog(EnumActivityLogAction.adminContentDelete, content)]
-    await this.contentService.delete(id)
+    await this.appContentService.delete(id)
     this.activityLogService.stagePrepared(events)
     return { data: { id } }
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     docExclude: false,
     docExpansion: false,
     jwtAccessToken: {
@@ -257,14 +257,14 @@ export class ContentAdminController {
         active: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.UPDATE],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseDetailDto,
+      dto: AppContentResponseDetailDto,
     },
   })
   @Put('/:id/active')
@@ -272,7 +272,7 @@ export class ContentAdminController {
     @RequestParam('id') id: number,
     @AuthJwtPayload('user.id') updatedBy: number,
   ): Promise<IResponseData> {
-    const updated = await this.contentService.change(id, {
+    const updated = await this.appContentService.change(id, {
       isActive: true,
       updatedBy,
     })
@@ -284,7 +284,7 @@ export class ContentAdminController {
   }
 
   @ApiRequestData({
-    summary: CONTENT_DOC_OPERATION,
+    summary: APP_CONTENT_DOC_OPERATION,
     docExclude: false,
     docExpansion: false,
     jwtAccessToken: {
@@ -295,14 +295,14 @@ export class ContentAdminController {
         active: true,
         abilities: [
           {
-            subject: EnumAuthAbilitySubject.CONTENT,
+            subject: EnumAuthAbilitySubject.APP_CONTENT,
             actions: [EnumAuthAbilityAction.READ, EnumAuthAbilityAction.UPDATE],
           },
         ],
       },
     },
     response: {
-      dto: ContentResponseDetailDto,
+      dto: AppContentResponseDetailDto,
     },
   })
   @Put('/:id/inactive')
@@ -310,7 +310,7 @@ export class ContentAdminController {
     @RequestParam('id') id: number,
     @AuthJwtPayload('user.id') updatedBy: number,
   ): Promise<IResponseData> {
-    const updated = await this.contentService.change(id, {
+    const updated = await this.appContentService.change(id, {
       isActive: false,
       updatedBy,
     })

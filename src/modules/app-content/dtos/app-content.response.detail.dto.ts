@@ -3,7 +3,7 @@ import { Expose, Type } from 'class-transformer'
 import { EnumAuthLoginFrom } from 'lib/nest-auth'
 import { ToUrl } from 'lib/nest-core'
 import { ResponseLocaleDto, ResponseUserBelongDto } from 'lib/nest-web'
-import { EnumContentType } from '../enums/content.enum'
+import { EnumAppContentType } from '../enums/app-content.enum'
 
 class ResponseDataDetailDto {
   @ApiProperty({ example: 1 })
@@ -21,7 +21,7 @@ class ResponseDataDetailDto {
 
   @Type(() => String)
   @Expose({ groups: [EnumAuthLoginFrom.CMS] })
-  type: EnumContentType | null
+  type: EnumAppContentType | null
 
   @Type(() => Number)
   @Expose({ groups: [EnumAuthLoginFrom.CMS] })
@@ -44,17 +44,17 @@ class ResponseDataDetailDto {
   thumbnail: string
 }
 
-export class ContentResponseDetailDto extends IntersectionType(
+export class AppContentResponseDetailDto extends IntersectionType(
   ResponseDataDetailDto,
   ResponseUserBelongDto,
 ) {}
 
-export class ContentResponseListDto extends IntersectionType(
+export class AppContentResponseListDto extends IntersectionType(
   OmitType(ResponseDataDetailDto, ['content', 'thumbnail'] as const),
   ResponseUserBelongDto,
 ) {}
 
-export class ContentResponseBelongDto extends IntersectionType(
+export class AppContentResponseBelongDto extends IntersectionType(
   PickType(ResponseDataDetailDto, ['id', 'title', 'isActive'] as const),
   ResponseUserBelongDto,
 ) {}

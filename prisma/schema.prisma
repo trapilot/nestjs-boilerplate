@@ -142,6 +142,26 @@ model AppVersion {
   @@map("app_versions")
 }
 
+model AppContent {
+  id        Int       @id @default(autoincrement())
+  type      String
+  title     Json?
+  content   Json?
+  thumbnail String?
+  sorting   Int?      @default(0)
+  isVisible Boolean?  @default(true)
+  isActive  Boolean?  @default(true)
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  createdBy Int?
+  updatedBy Int?
+
+  createdByUser User? @relation("createdByUser", fields: [createdBy], references: [id])
+  updatedByUser User? @relation("updatedByUser", fields: [updatedBy], references: [id])
+
+  @@map("app_contents")
+}
+
 model Country {
   id         Int       @id @default(autoincrement())
   name       String
@@ -340,8 +360,8 @@ model User {
   updatedNotifications     Notification[]      @relation("updatedByUser")
   createdPushes            Push[]              @relation("createdByUser")
   updatedPushes            Push[]              @relation("updatedByUser")
-  createdContents          Content[]           @relation("createdByUser")
-  updatedContents          Content[]           @relation("updatedByUser")
+  createdAppContents       AppContent[]        @relation("createdByUser")
+  updatedAppContents       AppContent[]        @relation("updatedByUser")
   createdCustomers         Customer[]          @relation("createdByUser")
   updatedCustomers         Customer[]          @relation("updatedByUser")
   deletedCustomers         Customer[]          @relation("deletedByUser")
@@ -634,31 +654,6 @@ model CustomerPush {
   @@map("customer_pushes")
 }
 
-model Content {
-  id        Int       @id @default(autoincrement())
-  type      String
-  title     Json?
-  content   Json?
-  thumbnail String?
-  sorting   Int?      @default(0)
-  isVisible Boolean?  @default(true)
-  isActive  Boolean?  @default(true)
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  createdBy Int?
-  updatedBy Int?
-
-  createdByUser User? @relation("createdByUser", fields: [createdBy], references: [id])
-  updatedByUser User? @relation("updatedByUser", fields: [updatedBy], references: [id])
-
-  @@map("contents")
-}
-
-// Audit trail of user behaviour (see modules/activity-log and CLAUDE.md).
-// A row belongs to exactly one owner: an admin staff User (userId) or a Customer (customerId);
-// the migration adds a CHECK constraint for that. createdBy is the admin User who performed
-// the action, or the owner itself for a staff User acting on itself, or null when a customer
-// acted on itself or the system did.
 model ActivityLog {
   id            Int      @id @default(autoincrement())
   userId        Int?

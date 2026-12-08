@@ -108,6 +108,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/auth/sign-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Authentication
+         * @deprecated
+         */
+        post: operations["UserAuthController_signUp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/auth/login": {
         parameters: {
             query?: never;
@@ -125,6 +145,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/auth/login/social/google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Authentication
+         * @deprecated
+         */
+        post: operations["UserAuthController_loginWithGoogle"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/auth/login/social/apple": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Authentication
+         * @deprecated
+         */
+        post: operations["UserAuthController_loginWithApple"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/auth/_me": {
         parameters: {
             query?: never;
@@ -134,6 +194,26 @@ export interface paths {
         };
         /** Authentication */
         get: operations["UserAuthController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/auth/_route": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Authentication
+         * @deprecated
+         */
+        get: operations["UserAuthController_route"];
         put?: never;
         post?: never;
         delete?: never;
@@ -452,6 +532,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/app-versions/map-shorted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * App Version
+         * @deprecated
+         */
+        get: operations["AppVersionAdminController_mapShorted"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/app-versions/{id}": {
         parameters: {
             query?: never;
@@ -498,6 +598,83 @@ export interface paths {
         get?: never;
         /** App Version */
         put: operations["AppVersionAdminController_active"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/app-contents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App Content */
+        get: operations["AppContentAdminController_list"];
+        put?: never;
+        /**
+         * App Content
+         * @deprecated
+         */
+        post: operations["AppContentAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/app-contents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** App Content */
+        get: operations["AppContentAdminController_get"];
+        /** App Content */
+        put: operations["AppContentAdminController_update"];
+        post?: never;
+        /**
+         * App Content
+         * @deprecated
+         */
+        delete: operations["AppContentAdminController_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/app-contents/{id}/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** App Content */
+        put: operations["AppContentAdminController_active"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/app-contents/{id}/inactive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** App Content */
+        put: operations["AppContentAdminController_inactive"];
         post?: never;
         delete?: never;
         options?: never;
@@ -724,6 +901,34 @@ export interface paths {
         /** Policy */
         get: operations["PolicyAdminController_list"];
         put?: never;
+        /**
+         * Policy
+         * @deprecated
+         */
+        post: operations["PolicyAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/policies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Policy
+         * @deprecated
+         */
+        get: operations["PolicyAdminController_get"];
+        /**
+         * Policy
+         * @deprecated
+         */
+        put: operations["PolicyAdminController_update"];
         post?: never;
         delete?: never;
         options?: never;
@@ -835,75 +1040,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/contents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Content */
-        get: operations["ContentAdminController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/contents/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Content */
-        get: operations["ContentAdminController_get"];
-        /** Content */
-        put: operations["ContentAdminController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/contents/{id}/active": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Content */
-        put: operations["ContentAdminController_active"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/contents/{id}/inactive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Content */
-        put: operations["ContentAdminController_inactive"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/admin/notifications": {
         parameters: {
             query?: never;
@@ -916,6 +1052,26 @@ export interface paths {
         put?: never;
         /** Notification */
         post: operations["NotificationAdminController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/notifications/map-shorted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Notification
+         * @deprecated
+         */
+        get: operations["NotificationAdminController_mapShorted"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1069,13 +1225,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Date created at
-             * @example 2026-11-24T08:25:56.589Z
+             * @example 2026-12-07T05:04:48.161Z
              */
             createdAt: string;
             /**
              * Format: date-time
              * @description Date updated at
-             * @example 2026-11-25T13:25:56.589Z
+             * @example 2026-12-08T10:04:48.161Z
              */
             updatedAt: string;
         };
@@ -1109,13 +1265,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Date created at
-             * @example 2026-11-24T08:25:56.589Z
+             * @example 2026-12-07T05:04:48.161Z
              */
             createdAt: string;
             /**
              * Format: date-time
              * @description Date updated at
-             * @example 2026-11-25T13:25:56.589Z
+             * @example 2026-12-08T10:04:48.161Z
              */
             updatedAt: string;
         };
@@ -1148,6 +1304,76 @@ export interface components {
             value: string | number | boolean;
             /** @description The refer of setting */
             refer: string | null;
+        };
+        ResponseUserPolicySubject: {
+            /** @example  */
+            path: string;
+            /** @example  */
+            title: string;
+            /** @example  */
+            context: string;
+            /** @example  */
+            subject: string;
+            /** @example true */
+            isVisible: boolean;
+            /**
+             * @example [
+             *       "read"
+             *     ]
+             */
+            actions: string[];
+        };
+        ResponseUserPolicy: {
+            /** @example true */
+            group: boolean;
+            /** @example  */
+            path: string;
+            /** @example  */
+            title: string;
+            /** @example  */
+            context: string;
+            subjects: components["schemas"]["ResponseUserPolicySubject"][];
+        };
+        UserProfileResponseDto: {
+            /** @example 1 */
+            id: number;
+            /** @example  */
+            email: string;
+            /** @example  */
+            phone: string;
+            /** @example  */
+            name: string;
+            /** @example  */
+            address: string;
+            /** @example  */
+            avatar: string;
+            /**
+             * Format: date-time
+             * @example 2026-12-08T11:04:48.172Z
+             */
+            loginDate: string;
+            /**
+             * Format: date-time
+             * @example 2026-12-08T11:04:48.172Z
+             */
+            createdAt: string;
+            /** @example 1 */
+            roleId: number;
+            /** @enum {string} */
+            roleType: "SUPER_ADMIN" | "ADMIN" | "USER";
+            policies: components["schemas"]["ResponseUserPolicy"][];
+        };
+        UserRequestSignUpDto: {
+            /** @example admin@example.com */
+            email: string;
+            /** @example Payx */
+            name: string;
+            /** @example home #01 */
+            address: string;
+            /** Format: binary */
+            avatar?: string;
+            /** @example admin123 */
+            password: string;
         };
         AuthResponseTokenDto: {
             /** @example Bearer */
@@ -1207,70 +1433,15 @@ export interface components {
             twoFactor?: components["schemas"]["AuthResponseTwoFactorDto"];
         };
         UserRequestSignInDto: {
-            /** @example admin.3b9ced@example.com */
+            /** @example admin@example.com */
             email: string;
-            /** @example 6%dy95-QZZh8fZKM */
+            /** @example admin123 */
             password: string;
         };
-        ResponseUserPolicySubject: {
-            /** @example  */
-            path: string;
-            /** @example  */
-            title: string;
-            /** @example  */
-            context: string;
-            /** @example  */
-            subject: string;
-            /** @example true */
-            isVisible: boolean;
-            /**
-             * @example [
-             *       "read"
-             *     ]
-             */
-            actions: string[];
-        };
-        ResponseUserPolicy: {
-            /** @example true */
-            group: boolean;
-            /** @example  */
-            path: string;
-            /** @example  */
-            title: string;
-            /** @example  */
-            context: string;
-            subjects: components["schemas"]["ResponseUserPolicySubject"][];
-        };
-        UserProfileResponseDto: {
-            /** @example 1 */
-            id: number;
-            /** @example  */
-            email: string;
-            /** @example  */
-            phone: Record<string, never>;
-            /** @example  */
-            name: Record<string, never>;
-            /** @example  */
-            address: Record<string, never>;
-            /** @example  */
-            avatar: Record<string, never>;
-            /** @example 2026-11-25T14:25:56.595Z */
-            loginDate: Record<string, never>;
-            /**
-             * Format: date-time
-             * @example 2026-11-25T14:25:56.595Z
-             */
-            createdAt: string;
-            /** @example 1 */
-            roleId: number;
-            /** @enum {string} */
-            roleType: "SUPER_ADMIN" | "ADMIN" | "USER";
-            policies: components["schemas"]["ResponseUserPolicy"][];
-        };
         UserEditProfileRequestDto: {
-            /** @example admin.3b9ced@example.com */
+            /** @example admin@example.com */
             email: string;
-            /** @example +84868207406 */
+            /** @example 0987654321 */
             phone?: string;
             /** @example Payx */
             name: string;
@@ -1282,12 +1453,12 @@ export interface components {
         UserRequestChangePasswordDto: {
             /**
              * @description new string password, newPassword can't same with oldPassword
-             * @example 6%dy95-QZZh8fZKM
+             * @example admin123
              */
             newPassword: string;
             /**
              * @description old string password
-             * @example 6%dy95-QZZh8fZKM
+             * @example admin123
              */
             oldPassword: string;
         };
@@ -1296,13 +1467,13 @@ export interface components {
             avatar?: string;
         };
         UserVerifyPasswordRequestDto: {
-            /** @example 6%dy95-QZZh8fZKM */
+            /** @example admin123 */
             password: string;
         };
         UserRequestChangeConfirmPasswordDto: {
             /**
              * @description new confirm password
-             * @example 6%dy95-QZZh8fZKM
+             * @example admin123
              */
             password: string;
         };
@@ -1343,9 +1514,9 @@ export interface components {
             /** @example 1 */
             id: number;
             /** @example John Doe */
-            name?: Record<string, never>;
+            name?: string;
             /** @example john@example.com */
-            email?: Record<string, never>;
+            email?: string;
         };
         ActivityLogResponseDetailDto: {
             /** @example 1 */
@@ -1362,7 +1533,7 @@ export interface components {
              */
             metadata?: Record<string, never>;
             /** @example 127.0.0.1 */
-            ipAddress?: Record<string, never>;
+            ipAddress?: string;
             /**
              * @example {
              *       "os": {
@@ -1372,14 +1543,14 @@ export interface components {
              */
             userAgent?: Record<string, never>;
             /** @example 019a3f0e-7c1b-7d3e-9a2b-4f5e6d7c8b9a */
-            correlationId?: Record<string, never>;
+            correlationId?: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T14:25:56.546Z
+             * @example 2026-12-08T11:04:48.099Z
              */
             createdAt: string;
             /** @example Admin */
-            createdBy?: Record<string, never>;
+            createdBy?: string;
         };
         /** @enum {string} */
         EnumApiKeyType: "SYSTEM" | "CLIENT" | "DEFAULT";
@@ -1410,23 +1581,23 @@ export interface components {
             /**
              * Format: date-time
              * @description Api Key start date
-             * @example 2026-11-25T13:25:56.556Z
+             * @example 2026-12-08T10:04:48.108Z
              */
             startDate?: string;
             /**
              * Format: date-time
              * @description Api Key end date
-             * @example 2026-11-26T20:25:56.557Z
+             * @example 2026-12-09T17:04:48.108Z
              */
             untilDate?: string;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.557Z
+             * @example 2026-12-07T05:04:48.109Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.557Z
+             * @example 2026-12-08T10:04:48.109Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1461,23 +1632,23 @@ export interface components {
             /**
              * Format: date-time
              * @description Api Key start date
-             * @example 2026-11-25T13:25:56.556Z
+             * @example 2026-12-08T10:04:48.108Z
              */
             startDate?: string;
             /**
              * Format: date-time
              * @description Api Key end date
-             * @example 2026-11-26T20:25:56.557Z
+             * @example 2026-12-09T17:04:48.108Z
              */
             untilDate?: string;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.557Z
+             * @example 2026-12-07T05:04:48.109Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.557Z
+             * @example 2026-12-08T10:04:48.109Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1496,13 +1667,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Api Key start date
-             * @example 2026-11-25T13:25:56.555Z
+             * @example 2026-12-08T10:04:48.107Z
              */
             startDate?: string;
             /**
              * Format: date-time
              * @description Api Key end date
-             * @example 2026-11-26T20:25:56.555Z
+             * @example 2026-12-09T17:04:48.107Z
              */
             untilDate?: string;
         };
@@ -1515,13 +1686,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Api Key start date
-             * @example 2026-11-25T13:25:56.555Z
+             * @example 2026-12-08T10:04:48.107Z
              */
             startDate?: string;
             /**
              * Format: date-time
              * @description Api Key end date
-             * @example 2026-11-26T20:25:56.555Z
+             * @example 2026-12-09T17:04:48.107Z
              */
             untilDate?: string;
         };
@@ -1529,13 +1700,13 @@ export interface components {
             /**
              * Format: date-time
              * @description Api Key start date
-             * @example 2026-11-25T13:25:56.556Z
+             * @example 2026-12-08T10:04:48.107Z
              */
             startDate?: string;
             /**
              * Format: date-time
              * @description Api Key end date
-             * @example 2026-11-26T20:25:56.556Z
+             * @example 2026-12-09T17:04:48.107Z
              */
             untilDate?: string;
         };
@@ -1558,12 +1729,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.562Z
+             * @example 2026-12-07T05:04:48.116Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.562Z
+             * @example 2026-12-08T10:04:48.116Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1588,12 +1759,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.562Z
+             * @example 2026-12-07T05:04:48.116Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.562Z
+             * @example 2026-12-08T10:04:48.116Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1634,6 +1805,45 @@ export interface components {
             /** @description Api share link */
             url: string;
         };
+        AppContentResponseListDto: {
+            /** @example 1 */
+            id: number;
+            createdBy: string;
+            updatedBy: string;
+            deletedBy: string;
+            assignedBy: string;
+        };
+        /** @enum {string} */
+        EnumContentType: "ABOUT_US" | "PRIVACY" | "TERM_AND_CONDITION";
+        AppContentResponseDetailDto: {
+            /** @example 1 */
+            id: number;
+            createdBy: string;
+            updatedBy: string;
+            deletedBy: string;
+            assignedBy: string;
+        };
+        RequestSentenceDto: {
+            /** @example Lorem ipsum dolor sit amet, consectetur adipiscing elit... */
+            en: string;
+            /** @example Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi u.... */
+            vi: string;
+        };
+        /** @enum {string} */
+        EnumAppContentType: "TERM_AND_CONDITION" | "ABOUT_US" | "PRIVACY" | "REASON" | "FAQ";
+        AppContentRequestCreateDto: {
+            title: components["schemas"]["RequestSentenceDto"];
+            content: components["schemas"]["RequestSentenceDto"];
+            type: components["schemas"]["EnumAppContentType"];
+            /** Format: binary */
+            thumbnail?: string;
+        };
+        AppContentRequestUpdateDto: {
+            title: components["schemas"]["RequestSentenceDto"];
+            content: components["schemas"]["RequestSentenceDto"];
+            /** Format: binary */
+            thumbnail?: string;
+        };
         UserResponseListDto: {
             /** @example 1 */
             id: number;
@@ -1657,9 +1867,9 @@ export interface components {
             assignedBy: string;
         };
         UserRequestCreateDto: {
-            /** @example admin.3b9ced@example.com */
+            /** @example admin@example.com */
             email: string;
-            /** @example +84868207406 */
+            /** @example 0987654321 */
             phone?: string;
             /** @example Payx */
             name: string;
@@ -1667,7 +1877,7 @@ export interface components {
             address: string;
             /** Format: binary */
             avatar?: string;
-            /** @example 6%dy95-QZZh8fZKM */
+            /** @example admin123 */
             password: string;
             /** @example true */
             isActive: boolean;
@@ -1675,9 +1885,9 @@ export interface components {
             roleId: number;
         };
         UserRequestUpdateDto: {
-            /** @example admin.3b9ced@example.com */
+            /** @example admin@example.com */
             email: string;
-            /** @example +84868207406 */
+            /** @example 0987654321 */
             phone?: string;
             /** @example Payx */
             name: string;
@@ -1687,7 +1897,7 @@ export interface components {
             isActive?: boolean;
             /** @example 1 */
             roleId: number;
-            /** @example 6%dy95-QZZh8fZKM */
+            /** @example admin123 */
             password?: string;
         };
         DashboardSummaryResponseDto: {
@@ -1743,7 +1953,7 @@ export interface components {
         EnumAuthAbilityAction: "read" | "create" | "update" | "delete" | "export" | "import";
         RolePolicyRequestCreateDto: {
             /** @enum {string} */
-            subject: "DASHBOARD" | "SETTING" | "API_KEY" | "APP_VERSION" | "ROLE" | "POLICY" | "USER" | "CONTENT" | "COUNTRY" | "DISTRICT" | "PUSH" | "PUSH_GROUP" | "NOTIFICATION" | "CUSTOMER" | "CUSTOMER_PUSH" | "CUSTOMER_NOTIFICATION" | "ACTIVITY_LOG";
+            subject: "DASHBOARD" | "SETTING" | "API_KEY" | "APP_VERSION" | "APP_CONTENT" | "ROLE" | "POLICY" | "USER" | "COUNTRY" | "DISTRICT" | "PUSH" | "PUSH_GROUP" | "NOTIFICATION" | "CUSTOMER" | "CUSTOMER_PUSH" | "CUSTOMER_NOTIFICATION" | "ACTIVITY_LOG";
             actions: components["schemas"]["EnumAuthAbilityAction"][];
         };
         RoleRequestUpdateDto: {
@@ -1754,7 +1964,7 @@ export interface components {
              * @enum {string}
              */
             type?: "SUPER_ADMIN" | "ADMIN" | "USER";
-            description?: Record<string, never>;
+            description?: string;
             /** @example true */
             isActive: boolean;
             policies: components["schemas"]["RolePolicyRequestCreateDto"][];
@@ -1767,7 +1977,7 @@ export interface components {
              * @enum {string}
              */
             type?: "SUPER_ADMIN" | "ADMIN" | "USER";
-            description?: Record<string, never>;
+            description?: string;
             /** @example true */
             isActive: boolean;
             policies: components["schemas"]["RolePolicyRequestCreateDto"][];
@@ -1779,6 +1989,46 @@ export interface components {
             updatedBy: string;
             deletedBy: string;
             assignedBy: string;
+        };
+        PolicyResponseDetailDto: {
+            /** @example 1 */
+            id: number;
+            createdBy: string;
+            updatedBy: string;
+            deletedBy: string;
+            assignedBy: string;
+        };
+        /** @enum {string} */
+        EnumAuthAbilityContext: "DASHBOARD" | "SETTING_MANAGEMENT" | "USER_MANAGEMENT" | "CUSTOMER_MANAGEMENT" | "LOCATION_MANAGEMENT" | "MARKETING_MANAGEMENT";
+        /** @enum {string} */
+        EnumAuthAbilitySubject: "DASHBOARD" | "SETTING" | "API_KEY" | "APP_VERSION" | "APP_CONTENT" | "ROLE" | "POLICY" | "USER" | "COUNTRY" | "DISTRICT" | "PUSH" | "PUSH_GROUP" | "NOTIFICATION" | "CUSTOMER" | "CUSTOMER_PUSH" | "CUSTOMER_NOTIFICATION" | "ACTIVITY_LOG";
+        PolicyRequestUpdateDto: {
+            context?: components["schemas"]["EnumAuthAbilityContext"];
+            subject: components["schemas"]["EnumAuthAbilitySubject"];
+            actions: components["schemas"]["EnumAuthAbilityAction"][];
+            /** @example  */
+            path: string;
+            title: components["schemas"]["RequestSentenceDto"];
+            /** @example 0 */
+            sorting: number;
+            /** @example true */
+            isVisible: boolean;
+            /** @example true */
+            isActive: boolean;
+        };
+        PolicyRequestCreateDto: {
+            context?: components["schemas"]["EnumAuthAbilityContext"];
+            subject: components["schemas"]["EnumAuthAbilitySubject"];
+            actions: components["schemas"]["EnumAuthAbilityAction"][];
+            /** @example  */
+            path: string;
+            title: components["schemas"]["RequestSentenceDto"];
+            /** @example 0 */
+            sorting: number;
+            /** @example true */
+            isVisible: boolean;
+            /** @example true */
+            isActive: boolean;
         };
         CustomerResponseListDto: {
             /** @example 1 */
@@ -1802,12 +2052,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.533Z
+             * @example 2026-12-07T05:04:48.070Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.533Z
+             * @example 2026-12-08T10:04:48.070Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1837,12 +2087,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.533Z
+             * @example 2026-12-07T05:04:48.070Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.533Z
+             * @example 2026-12-08T10:04:48.070Z
              */
             updatedAt: string;
             createdBy: string;
@@ -1853,17 +2103,17 @@ export interface components {
         CustomerRequestCreateDto: {
             /** @example Payx */
             name: string;
-            /** @example +84392485791 */
+            /** @example 0987654321 */
             phone: string;
-            /** @example customer.61c090@example.com */
+            /** @example customer@example.com */
             email?: string;
-            /** @example 095133683205 */
+            /** @example 0987654321 */
             citizenId?: string;
             /** @example home #01 */
             address?: string;
             /**
              * Format: date-time
-             * @example 2025-05-19T14:25:56.567Z
+             * @example 2025-06-01T11:04:48.124Z
              */
             birthDate?: string;
             /** Format: binary */
@@ -1872,65 +2122,35 @@ export interface components {
             locale?: components["schemas"]["EnumAppLanguage"];
             /** @example true */
             isActive: boolean;
-            /** @example B!q6xw5qJlj5pzyu */
+            /** @example customer123 */
             password: string;
         };
         CustomerRequestUpdateDto: {
             /** @example Payx */
             name: string;
-            /** @example +84392485791 */
+            /** @example 0987654321 */
             phone: string;
-            /** @example customer.61c090@example.com */
+            /** @example customer@example.com */
             email?: string;
-            /** @example 095133683205 */
+            /** @example 0987654321 */
             citizenId?: string;
             /** @example home #01 */
             address?: string;
             /**
              * Format: date-time
-             * @example 2025-05-19T14:25:56.567Z
+             * @example 2025-06-01T11:04:48.124Z
              */
             birthDate?: string;
             /** @example en */
             locale?: components["schemas"]["EnumAppLanguage"];
             /** @example true */
             isActive: boolean;
-            /** @example B!q6xw5qJlj5pzyu */
+            /** @example customer123 */
             password: string;
         };
         CustomerChangeAvatarRequestDto: {
             /** Format: binary */
             avatar?: string;
-        };
-        ContentResponseListDto: {
-            /** @example 1 */
-            id: number;
-            createdBy: string;
-            updatedBy: string;
-            deletedBy: string;
-            assignedBy: string;
-        };
-        /** @enum {string} */
-        EnumContentType: "ABOUT_US" | "PRIVACY" | "TERM_AND_CONDITION";
-        ContentResponseDetailDto: {
-            /** @example 1 */
-            id: number;
-            createdBy: string;
-            updatedBy: string;
-            deletedBy: string;
-            assignedBy: string;
-        };
-        RequestSentenceDto: {
-            /** @example Lorem ipsum dolor sit amet, consectetur adipiscing elit... */
-            en: string;
-            /** @example Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi u.... */
-            vi: string;
-        };
-        ContentRequestUpdateDto: {
-            title: components["schemas"]["RequestSentenceDto"];
-            content: components["schemas"]["RequestSentenceDto"];
-            /** Format: binary */
-            thumbnail?: string;
         };
         ResponseLocaleDto: {
             /** @example Lorem ipsum dolor sit amet consectetur adipiscing elit. */
@@ -1949,7 +2169,7 @@ export interface components {
             status: string;
             /** @example 08:30 */
             executeTime: string;
-            /** @example 2026-11-24T08:25:56.573Z */
+            /** @example 2026-12-07T05:04:48.131Z */
             executeDate: string;
             /** @example 1 */
             weekday: number;
@@ -1959,24 +2179,24 @@ export interface components {
             month: number;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.573Z
+             * @example 2026-12-07T05:04:48.131Z
              */
             startDate: string;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.573Z
+             * @example 2026-12-07T05:04:48.131Z
              */
             untilDate: string;
             /** @example true */
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.573Z
+             * @example 2026-12-07T05:04:48.131Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.573Z
+             * @example 2026-12-08T10:04:48.131Z
              */
             updatedAt: string;
         };
@@ -1998,12 +2218,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.573Z
+             * @example 2026-12-07T05:04:48.131Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.573Z
+             * @example 2026-12-08T10:04:48.131Z
              */
             updatedAt: string;
             createdBy: string;
@@ -2030,12 +2250,12 @@ export interface components {
             isActive: boolean;
             /**
              * Format: date-time
-             * @example 2026-11-24T08:25:56.573Z
+             * @example 2026-12-07T05:04:48.131Z
              */
             createdAt: string;
             /**
              * Format: date-time
-             * @example 2026-11-25T13:25:56.573Z
+             * @example 2026-12-08T10:04:48.131Z
              */
             updatedAt: string;
             createdBy: string;
@@ -2079,9 +2299,9 @@ export interface components {
         NotificationPushDto: {
             /** @example ONCE */
             type: components["schemas"]["EnumPushType"];
-            /** @example 2026-11-25T14:25:56.571Z */
+            /** @example 2026-12-08T11:04:48.130Z */
             executeTime: string;
-            /** @example 2026-11-25T14:25:56.571Z */
+            /** @example 2026-12-08T11:04:48.130Z */
             executeDate: string;
             /** @example  */
             weekday?: number;
@@ -2091,12 +2311,12 @@ export interface components {
             month?: number;
             /**
              * Format: date-time
-             * @example 2026-11-26T20:25:56.571Z
+             * @example 2026-12-09T17:04:48.130Z
              */
             sinceDate?: string;
             /**
              * Format: date-time
-             * @example 2026-11-28T02:25:56.571Z
+             * @example 2026-12-10T23:04:48.130Z
              */
             untilDate?: string;
             /** @example true */
@@ -2347,6 +2567,36 @@ export interface operations {
             };
         };
     };
+    UserAuthController_signUp: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UserRequestSignUpDto"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserRequestSignUpDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["UserProfileResponseDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
     UserAuthController_loginWithCredential: {
         parameters: {
             query?: never;
@@ -2377,7 +2627,82 @@ export interface operations {
             };
         };
     };
+    UserAuthController_loginWithGoogle: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AuthResponseTokenDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    UserAuthController_loginWithApple: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AuthResponseTokenDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
     UserAuthController_me: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["UserProfileResponseDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    UserAuthController_route: {
         parameters: {
             query?: never;
             header?: {
@@ -3057,6 +3382,31 @@ export interface operations {
             };
         };
     };
+    AppVersionAdminController_mapShorted: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppVersionResponseListDto"][];
+                    } & components["schemas"]["ResponseListDto"];
+                };
+            };
+        };
+    };
     AppVersionAdminController_get: {
         parameters: {
             query?: never;
@@ -3188,6 +3538,203 @@ export interface operations {
                 content: {
                     "application/json": {
                         data?: components["schemas"]["AppVersionResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_list: {
+        parameters: {
+            query?: {
+                type?: components["schemas"]["EnumContentType"];
+                /** @description Data per page */
+                perPage?: number;
+                /** @description Page number */
+                page?: number;
+            };
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseListDto"][];
+                    } & components["schemas"]["ResponsePagingDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppContentRequestCreateDto"];
+                "application/x-www-form-urlencoded": components["schemas"]["AppContentRequestCreateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppContentRequestUpdateDto"];
+                "application/x-www-form-urlencoded": components["schemas"]["AppContentRequestUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AppContentAdminController_active: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    AppContentAdminController_inactive: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["AppContentResponseDetailDto"];
                     } & components["schemas"]["ResponseDataDto"];
                 };
             };
@@ -3701,6 +4248,95 @@ export interface operations {
             };
         };
     };
+    PolicyAdminController_create: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyRequestCreateDto"];
+                "application/x-www-form-urlencoded": components["schemas"]["PolicyRequestCreateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["PolicyResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    PolicyAdminController_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["PolicyResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    PolicyAdminController_update: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PolicyRequestUpdateDto"];
+                "application/x-www-form-urlencoded": components["schemas"]["PolicyRequestUpdateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["PolicyResponseDetailDto"];
+                    } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
     CustomerAdminController_list: {
         parameters: {
             query?: {
@@ -3937,150 +4573,6 @@ export interface operations {
             };
         };
     };
-    ContentAdminController_list: {
-        parameters: {
-            query?: {
-                type?: components["schemas"]["EnumContentType"];
-                /** @description Data per page */
-                perPage?: number;
-                /** @description Page number */
-                page?: number;
-            };
-            header?: {
-                "x-language"?: "en" | "vi";
-                /** @description Timezone header */
-                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data?: components["schemas"]["ContentResponseListDto"][];
-                    } & components["schemas"]["ResponsePagingDto"];
-                };
-            };
-        };
-    };
-    ContentAdminController_get: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-language"?: "en" | "vi";
-                /** @description Timezone header */
-                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data?: components["schemas"]["ContentResponseDetailDto"];
-                    } & components["schemas"]["ResponseDataDto"];
-                };
-            };
-        };
-    };
-    ContentAdminController_update: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-language"?: "en" | "vi";
-                /** @description Timezone header */
-                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ContentRequestUpdateDto"];
-                "application/x-www-form-urlencoded": components["schemas"]["ContentRequestUpdateDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data?: components["schemas"]["ContentResponseDetailDto"];
-                    } & components["schemas"]["ResponseDataDto"];
-                };
-            };
-        };
-    };
-    ContentAdminController_active: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-language"?: "en" | "vi";
-                /** @description Timezone header */
-                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data?: components["schemas"]["ContentResponseDetailDto"];
-                    } & components["schemas"]["ResponseDataDto"];
-                };
-            };
-        };
-    };
-    ContentAdminController_inactive: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-language"?: "en" | "vi";
-                /** @description Timezone header */
-                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        data?: components["schemas"]["ContentResponseDetailDto"];
-                    } & components["schemas"]["ResponseDataDto"];
-                };
-            };
-        };
-    };
     NotificationAdminController_list: {
         parameters: {
             query?: {
@@ -4139,6 +4631,31 @@ export interface operations {
                     "application/json": {
                         data?: components["schemas"]["NotificationResponseDetailDto"];
                     } & components["schemas"]["ResponseDataDto"];
+                };
+            };
+        };
+    };
+    NotificationAdminController_mapShorted: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-language"?: "en" | "vi";
+                /** @description Timezone header */
+                "x-timezone"?: "UTC" | "Asia/Ho_Chi_Minh";
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: components["schemas"]["NotificationResponseListDto"][];
+                    } & components["schemas"]["ResponseListDto"];
                 };
             };
         };

@@ -194,7 +194,6 @@ export class CustomerAuth implements IAuthValidator<TCustomer> {
           data: {
             loginDate: session.loginDate,
             loginToken: session.loginToken,
-            passwordExpired: expiredAt,
             sessions: {
               create: {
                 jti: session.jti,

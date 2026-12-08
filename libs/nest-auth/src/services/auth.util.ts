@@ -221,6 +221,10 @@ export class AuthUtil {
   }
 
   passwordCheckExpired(passwordExpired: Date): boolean {
+    if (passwordExpired === null) {
+      return false
+    }
+
     return this.helperService.dateIsAfter(this.helperService.dateNow(), {
       baseDate: this.helperService.dateCreate(passwordExpired),
     })

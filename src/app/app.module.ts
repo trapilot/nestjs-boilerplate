@@ -17,17 +17,17 @@ import {
   PrismaWorkerScanner,
 } from 'lib/nest-prisma'
 import { NestWebModule, ValidateException } from 'lib/nest-web'
+import { ActivityLogModule } from 'modules/activity-log/activity-log.module'
 import { AppVersionModule } from 'modules/app-version/app-version.module'
 import { AppVersionCheckMiddleware } from 'modules/app-version/middleware/app-version.check.middleware'
-import { CustomerEmailWelcomeHandler } from 'modules/customer/handlers/customer.email-welcome.handler'
 import { CustomerModule } from 'modules/customer/customer.module'
+import { CustomerEmailWelcomeHandler } from 'modules/customer/handlers/customer.email-welcome.handler'
 import { NotificationDispatchPushHandler } from 'modules/notification/handlers/notification.dispatch-push.handler'
 import { NotificationSendPushHandler } from 'modules/notification/handlers/notification.send-notification.handler'
 import { NotificationModule } from 'modules/notification/notification.module'
 import { SettingCheckMaintenanceMiddleware } from 'modules/setting/middleware/setting.check-maintenance.middleware'
 import { SettingModule } from 'modules/setting/setting.module'
 import configs from '../configs'
-import { ActivityLogModule } from 'modules/activity-log/activity-log.module'
 import { DataMockModule } from './data/data.mock.module'
 import { EnumAuthAbilityAction, EnumAuthAbilitySubject } from './enums/user.enum'
 import { UserAbilityFactory } from './helpers/user.ability.factory'
@@ -83,6 +83,15 @@ import { RoutesWebModule } from './routes/routes.web.module'
             { path: 'activity-logs/*spat', method: RequestMethod.ALL },
             { path: 'v:version/activity-logs/*spat', method: RequestMethod.ALL },
           ],
+        },
+        throttle: {
+          ttl: StrUtil.numeric(process.env.REQUEST_THROTTLE_TTL, 60),
+          limit: StrUtil.numeric(process.env.REQUEST_THROTTLE_LIMIT, 10),
+          blockDuration: StrUtil.numeric(process.env.REQUEST_THROTTLE_BLOCK_DURATION, 60),
+          storage: {
+            redisUrl: process.env.CACHE_REDIS_URL,
+            namespace: process.env.CACHE_REDIS_NAMESPACE || 'Throttler',
+          },
         },
         middlewares: [
           {

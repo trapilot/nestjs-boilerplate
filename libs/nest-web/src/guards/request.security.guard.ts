@@ -2,6 +2,7 @@ import {
   CanActivate,
   ExecutionContext,
   HttpStatus,
+  Inject,
   Injectable,
   Logger,
   PreconditionFailedException,
@@ -13,9 +14,10 @@ import {
   HelperService,
   IRequestApp,
   IResponseApp,
-  RedisStoreService,
   ScopeContext,
 } from 'lib/nest-core'
+import { REQUEST_THROTTLER_STORAGE } from '../constants'
+import { ThrottlerRedisStorage } from '../storages'
 
 // Bounds keep attacker-controlled header values from bloating Redis keys
 const NONCE_PATTERN = /^[A-Za-z0-9_-]{8,128}$/
@@ -65,9 +67,9 @@ export class RequestSecurityGuard implements CanActivate {
   private readonly securityTTL: number
 
   constructor(
-    private readonly store: RedisStoreService,
     private readonly config: ConfigService,
     private readonly helperService: HelperService,
+    @Inject(REQUEST_THROTTLER_STORAGE) private readonly store: ThrottlerRedisStorage,
   ) {
     this.securityEnable = this.config.get<boolean>('request.security.enable')
     this.securityKey = this.config.get<string>('request.security.key')

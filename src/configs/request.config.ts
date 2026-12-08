@@ -80,10 +80,5 @@ export default registerAs(
       key: process.env.MIDDLEWARE_SECURITY_KEY, // required when enabled (validated at boot)
       ttl: AppUtil.ms((process.env.REQUEST_SECURITY_TTL || '5m') as TDuration),
     },
-    // Global rate limit; counters are shared across instances via the Redis store
-    throttle: {
-      ttl: AppUtil.ms((process.env.REQUEST_THROTTLE_TTL || '500ms') as TDuration),
-      limit: Number(process.env.REQUEST_THROTTLE_LIMIT || 5), // max requests per window
-    },
   }),
 )

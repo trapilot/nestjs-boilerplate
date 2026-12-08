@@ -10,7 +10,6 @@ import {
   Type,
   ValidationPipe,
 } from '@nestjs/common'
-import { ConfigService } from '@nestjs/config'
 import {
   APP_FILTER,
   APP_GUARD,
@@ -20,7 +19,7 @@ import {
   RouterModule,
 } from '@nestjs/core'
 import { ServeStaticModule } from '@nestjs/serve-static'
-import { ThrottlerGuard, ThrottlerModule, ThrottlerModuleOptions } from '@nestjs/throttler'
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
 import {
   FileUtil,
   IModuleController,
@@ -28,14 +27,17 @@ import {
   IModuleImport,
   IModuleProvider,
   LoggerFactory,
-  RedisStoreService,
   WORKER_CONFIG,
   WorkerConsumer,
   WorkerProducer,
   WorkerScanner,
 } from 'lib/nest-core'
 import { collectDefaultMetrics, Registry } from 'prom-client'
-import { REQUEST_LOGGER_OPTIONS, REQUEST_METRICS_OPTIONS } from './constants'
+import {
+  REQUEST_LOGGER_OPTIONS,
+  REQUEST_METRICS_OPTIONS,
+  REQUEST_THROTTLER_STORAGE,
+} from './constants'
 import { HealthController, MetricsController } from './controllers'
 import { HttpExceptionFilter } from './filters'
 import { RequestContextInterceptor } from './interceptors'
@@ -47,7 +49,8 @@ import {
   RequestPerformanceMiddleware,
   RequestSecurityMiddleware,
 } from './middlewares'
-import { MetricsService, ReporterService, ThrottlerRedisStorage } from './services'
+import { MetricsService, ReporterService } from './services'
+import { ThrottlerRedisStorage } from './storages'
 import {
   AgeGreaterThanEqualConstraint,
   DateGreaterThanConstraint,
@@ -131,6 +134,10 @@ export class NestWebModule
     }
 
     if (options.router && options.router.enabled) {
+      if (!options.router.throttle.ttl || !options.router.throttle.limit) {
+        throw new Error('Throttle options must include ttl and limit')
+      }
+
       providers.push(
         {
           provide: APP_PIPE,
@@ -140,6 +147,33 @@ export class NestWebModule
           provide: REQUEST_LOGGER_OPTIONS,
           useValue: options.router.logger,
         },
+      )
+
+      const storage = options.router.throttle?.storage
+        ? new ThrottlerRedisStorage(
+            options.router.throttle.storage.namespace,
+            options.router.throttle.storage.redisUrl,
+          )
+        : null
+
+      if (storage) {
+        exports.push(REQUEST_THROTTLER_STORAGE)
+        providers.push({
+          provide: REQUEST_THROTTLER_STORAGE,
+          useValue: storage,
+        })
+      }
+
+      imports.push(
+        ThrottlerModule.forRoot({
+          throttlers: [
+            {
+              ttl: options.router.throttle.ttl,
+              limit: options.router.throttle.limit,
+            },
+          ],
+          storage,
+        }),
       )
 
       if (options.router.admin) {
@@ -219,25 +253,7 @@ export class NestWebModule
         SafeStringConstraint,
         StartWithConstraint,
       ],
-      imports: [
-        ...imports,
-        ThrottlerModule.forRootAsync({
-          inject: [ConfigService, RedisStoreService],
-          useFactory: (
-            config: ConfigService,
-            store: RedisStoreService,
-          ): ThrottlerModuleOptions => ({
-            throttlers: [
-              {
-                ttl: config.get<number>('request.throttle.ttl'),
-                limit: config.get<number>('request.throttle.limit'),
-              },
-            ],
-            // Shared counters across instances (the default storage is per-process memory)
-            storage: new ThrottlerRedisStorage(store),
-          }),
-        }),
-      ],
+      imports,
       exports,
       controllers,
     }
@@ -296,6 +312,12 @@ export class NestWebModule
 
   // This hook runs after all modules have been initialized and all providers are ready
   async onApplicationBootstrap() {
+    const storage = this.ref.get<ThrottlerRedisStorage>(REQUEST_THROTTLER_STORAGE, {
+      strict: false,
+    })
+
+    await storage.connect()
+
     if (NestWebModule.options?.worker?.enabled) {
       const workerConsumer = this.ref.get(WorkerConsumer, { strict: false })
       const workerHandlers = NestWebModule.options.worker.modules.flatMap(w => w.handlers)
@@ -319,5 +341,11 @@ export class NestWebModule
 
       await workerConsumer.stop()
     }
+
+    const storage = this.ref.get<ThrottlerRedisStorage>(REQUEST_THROTTLER_STORAGE, {
+      strict: false,
+    })
+
+    await storage.disconnect()
   }
 }

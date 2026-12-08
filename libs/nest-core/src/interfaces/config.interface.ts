@@ -107,9 +107,17 @@ export interface IConfigRequest {
     key: string
     ttl: number
   }
-  throttle: {
+}
+
+export interface IConfigCache {
+  namespace: string
+  redis?: {
+    url: string
     ttl: number
-    limit: number
+  }
+  memory: {
+    ttl: number
+    lruSize: number
   }
 }
 

@@ -1,5 +1,6 @@
 import AppConfig from './app.config'
 import AuthConfig from './auth.config'
+import CacheConfig from './cache.config'
 import DatabaseConfig from './database.config'
 import HelperConfig from './helper.config'
 import LoggerConfig from './logger.config'
@@ -12,6 +13,7 @@ import SmsConfig from './sms.config'
 export default [
   AppConfig,
   AuthConfig,
+  CacheConfig,
   DatabaseConfig,
   HelperConfig,
   LoggerConfig,

@@ -69,6 +69,7 @@ export interface IWebModuleOptions {
     admin: boolean
     logger: IRequestLoggerOptions
     validator: IRequestValidatorOptions
+    throttle: IRequestThrottleOptions
     middlewares: IRequestMiddlewareOptions[]
     routes: IRequestRouteOptions[]
   }
@@ -111,6 +112,18 @@ export interface IRequestMiddlewareOptions {
   module?: Type<any>
   applyRoutes?: RouteInfo[]
   excludeRoutes?: RouteInfo[]
+}
+
+export interface IRequestThrottleOptions {
+  ttl: number
+  limit: number
+  blockDuration?: number
+  applyRoutes?: RouteInfo[]
+  excludeRoutes?: RouteInfo[]
+  storage?: {
+    redisUrl: string
+    namespace?: string
+  }
 }
 
 export interface IRequestValidatorOptions extends ValidationPipeOptions {}

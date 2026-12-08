@@ -8,6 +8,8 @@ import { APP_FILTER } from '@nestjs/core'
 import { EventEmitterModule } from '@nestjs/event-emitter'
 import { FileTemplateEngine, MailModule } from '@nestjs/mail'
 import { ScheduleModule } from '@nestjs/schedule'
+import { KeyvCacheableMemory } from 'cacheable'
+import { Keyv } from 'keyv'
 import { HeaderResolver, I18nJsonLoader, I18nModule } from 'nestjs-i18n'
 import { QUEUE_CONFIG_KEY, QUEUE_PROCESSOR_CONFIG_KEY } from './constants'
 import { PushDispatcher, SmsDispatcher } from './dispatchers'
@@ -20,7 +22,6 @@ import {
   LoggerService,
   MailerService,
   MessageService,
-  RedisStoreService,
   RunnerService,
 } from './services'
 import { AppUtil, FileUtil } from './utils'
@@ -39,10 +40,6 @@ export class NestCoreModule {
     }
     this.initialized = true
 
-    // The Redis store backs nonce replay protection and rate limiting for HTTP apps;
-    // the CLI (cache: false) does not need it and must not require a reachable Redis
-    const redisStore = options.cache ? [RedisStoreService] : []
-
     return {
       global: true,
       module: NestCoreModule,
@@ -56,10 +53,8 @@ export class NestCoreModule {
         LoggerFactory,
         SmsDispatcher,
         PushDispatcher,
-        ...redisStore,
       ],
       providers: [
-        ...redisStore,
         MessageService,
         LoggerService,
         MailerService,
@@ -90,13 +85,49 @@ export class NestCoreModule {
           envFilePath: options?.envFilePath ?? ['.env'],
           expandVariables: false,
         }),
+        CacheModule.registerAsync({
+          isGlobal: true,
+          inject: [ConfigService],
+          useFactory: async (config: ConfigService): Promise<CacheOptions> => {
+            const namespace = config.get<string>('cache.namespace')
+            const stores: CacheOptions['stores'] = []
+
+            if (config.get<string>('cache.redis.url')) {
+              stores.push(
+                createKeyv(
+                  { url: config.get<string>('cache.redis.url') },
+                  {
+                    namespace,
+                    connectionTimeout: 30000,
+                    useUnlink: true,
+                    keyPrefixSeparator: ':',
+                  },
+                ),
+              )
+            }
+
+            stores.push(
+              new Keyv({
+                store: new KeyvCacheableMemory({
+                  ttl: config.get<number>('cache.memory.ttl', 60_000),
+                  lruSize: config.get<number>('cache.memory.lruSize', 5_000),
+                }),
+              }),
+            )
+
+            return {
+              namespace,
+              stores,
+            }
+          },
+        }),
         HttpModule.registerAsync({
           global: true,
+          inject: [ConfigService],
           useFactory: (config: ConfigService) => ({
             timeout: config.get<number>('helper.http.timeout'),
             maxRedirects: config.get<number>('helper.http.maxRedirects'),
           }),
-          inject: [ConfigService],
         }),
         I18nModule.forRootAsync({
           loader: I18nJsonLoader,
@@ -132,29 +163,7 @@ export class NestCoreModule {
             from: config.get<string>('helper.mail.from'),
           }),
         }),
-        CacheModule.registerAsync({
-          isGlobal: true,
-          imports: [ConfigModule],
-          inject: [ConfigService],
-          useFactory: async (config: ConfigService): Promise<CacheOptions> => {
-            return {
-              namespace: config.get<string>('redis.cache.namespace'),
-              stores: [
-                createKeyv(
-                  { url: config.get<string>('redis.cache.url') },
-                  {
-                    connectionTimeout: 30000,
-                    namespace: config.get<string>('redis.cache.namespace'),
-                    useUnlink: true,
-                    keyPrefixSeparator: ':',
-                  },
-                ),
-              ],
-            }
-          },
-        }),
         BullModule.forRootAsync(QUEUE_CONFIG_KEY, {
-          imports: [ConfigModule],
           inject: [ConfigService],
           useFactory: (config: ConfigService) => ({
             connection: {
@@ -176,7 +185,6 @@ export class NestCoreModule {
           }),
         }),
         BullModule.forRootAsync(QUEUE_PROCESSOR_CONFIG_KEY, {
-          imports: [ConfigModule],
           inject: [ConfigService],
           useFactory: (config: ConfigService) => ({
             connection: {

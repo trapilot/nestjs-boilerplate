@@ -20,6 +20,7 @@ import {
 } from '@nestjs/core'
 import { ServeStaticModule } from '@nestjs/serve-static'
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler'
+import { collectDefaultMetrics, Registry } from '@prometheus-io/client'
 import {
   FileUtil,
   IModuleController,
@@ -32,7 +33,6 @@ import {
   WorkerProducer,
   WorkerScanner,
 } from 'lib/nest-core'
-import { collectDefaultMetrics, Registry } from 'prom-client'
 import {
   REQUEST_LOGGER_OPTIONS,
   REQUEST_METRICS_OPTIONS,

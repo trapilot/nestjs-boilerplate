@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common'
-import { Registry } from 'prom-client'
-import { ApiOkResponse, ApiOperation, ApiTags, ApiExcludeController } from '@nestjs/swagger'
+import { ApiExcludeController, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger'
+import { Registry } from '@prometheus-io/client'
 
 @ApiTags('Metrics')
 @ApiExcludeController()

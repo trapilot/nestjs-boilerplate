@@ -8,6 +8,7 @@ import {
   ApiParamOptions,
   ApiQueryOptions,
 } from '@nestjs/swagger'
+import { Pushgateway } from '@prometheus-io/client'
 import { ClassConstructor } from 'class-transformer'
 import { EnumAuthScopeType, IAuthAbility } from 'lib/nest-auth'
 import {
@@ -91,14 +92,7 @@ export interface IRequestMetricsOptions {
   defaultMetricsEnabled: boolean
   interceptors?: Type<any>[]
   pushgatewayUrl?: string
-  pushgatewayOptions?: {
-    timeout?: number
-    headers?: Record<string, string>
-    auth?: {
-      username: string
-      password: string
-    }
-  }
+  pushgatewayOptions?: Pushgateway.Options
 }
 
 export interface IRequestLoggerOptions {

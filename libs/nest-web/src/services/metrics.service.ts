@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common'
-import { Counter, Gauge, Histogram, Pushgateway, Registry, Summary } from 'prom-client'
+import { Counter, Gauge, Histogram, Pushgateway, Registry, Summary } from '@prometheus-io/client'
 import { REQUEST_METRICS_OPTIONS } from '../constants'
 import { IRequestMetricsOptions, IResponseMetrics } from '../interfaces'
 
@@ -18,7 +18,7 @@ export class MetricsService {
     if (this.config.pushgatewayUrl) {
       this.pushgateway = new Pushgateway(
         this.config.pushgatewayUrl,
-        this.config.pushgatewayOptions || [],
+        this.config.pushgatewayOptions,
         this.registry,
       )
     }

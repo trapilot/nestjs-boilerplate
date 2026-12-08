@@ -14,7 +14,7 @@ export class AuthResponseTokenDto {
 
   @ApiProperty({ example: 1660190937231, description: 'Expire in timestamp' })
   @Type(() => Number)
-  @Expose()
+  // @Expose()
   refreshIn: number
 
   @ApiProperty({
